@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOM London Projects</title>
+  
+  <!-- Leaflet CSS for OpenStreetMap -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    :root {
+      --primary-color: #ef4444; /* Vibrant Red */
+      --primary-hover: #dc2626;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --sidebar-width: 340px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #000000;
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* HERO INTRO LANDING SCREEN */
+    .hero-intro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #000000;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 3rem 2rem;
+      cursor: pointer;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      overflow: hidden;
+    }
+
+    /* Crisp Image Fitted Exactly on Solid Black Background */
+    .hero-intro::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('SOM_40.jpg') center/contain no-repeat;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      margin-bottom: 1rem;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-intro.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* MAIN APP CONTAINER */
+    .app-container {
+      display: flex;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: #1e293b;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+      box-shadow: 4px 0 15px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 1.25rem 1rem;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    .home-btn {
+      background: #334155;
+      color: #94a3b8;
+      border: none;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background: var(--primary-color);
+      color: #ffffff;
+    }
+
+    .poi-list {
+      list-style: none;
+      overflow-y: auto;
+      padding: 0.75rem 0.5rem;
+      flex-grow: 1;
+    }
+
+    .poi-item {
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: 8px;
+      background-color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .poi-item:hover {
+      background-color: var(--primary-color);
+      transform: translateX(4px);
+    }
+
+    .poi-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--primary-color);
+      font-weight: bold;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .poi-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .poi-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .poi-sub {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* MAP VIEWPORT */
+    #mapViewport {
+      flex-grow: 1;
+      height: 100vh;
+      background-color: #0f172a;
+    }
+
+    /* RED HOTSPOT PINS */
+    .hotspot-pin {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #ef4444, #f87171);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.5);
+    }
+
+    .hotspot-pin::after {
+      content: '';
+      position: absolute;
+      top: -6px; left: -6px; right: -6px; bottom: -6px;
+      border-radius: 50%;
+      background-color: rgba(239, 68, 68, 0.4);
+      animation: pulse-wave 2s infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulse-wave {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    /* LEAFLET POPUP OVERRIDES (DARK MODE STYLING) */
+    .leaflet-popup-content-wrapper {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 0.25rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    .leaflet-popup-tip {
+      background: var(--card-bg);
+    }
+
+    .popup-img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 6px 6px 0 0;
+      display: block;
+    }
+
+    .popup-body {
+      padding: 0.75rem 0.5rem 0.25rem 0.5rem;
+    }
+
+    .popup-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .popup-link {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.5rem 0.6rem;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .popup-link:hover { background-color: var(--primary-hover); }
+
+    @media (max-width: 768px) {
+      .hero-intro { padding: 2rem 1.5rem; }
+      .app-container { flex-direction: column-reverse; }
+      .sidebar { width: 100%; height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO INTRO LANDING SCREEN -->
+  <div class="hero-intro" id="heroIntro">
+    <div class="hero-content">
+      <button class="hero-btn">Explore Interactive Map →</button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Expertise</h2>
+        <button class="home-btn" onclick="showIntro()">← Intro View</button>
+      </div>
+      <ul class="poi-list">
+        <li class="poi-item" onclick="focusOnPoint(51.521176, -0.079924, 'som-office')">
+          <div class="poi-badge">1</div>
+          <div class="poi-info">
+            <span class="poi-name">SOM London Office at The Broadgate Tower</span>
+            <span class="poi-sub">Click to view project</span>
+          </div>
+        </li>
+        <li class="poi-item" onclick="focusOnPoint(51.520734, -0.079820, 'broadgate-tower')">
+          <div class="poi-badge">2</div>
+          <div class="poi-info">
+            <span class="poi-name">201 Bishopsgate and The Broadgate Tower</span>
+            <span class="poi-sub">Click to view project</span>
+          </div>
+        </li>
+        <li class="poi-item" onclick="focusOnPoint(51.520172, -0.080751, 'broadgate-exchange')">
+          <div class="poi-badge">3</div>
+          <div class="poi-info">
+            <span class="poi-name">Broadgate - Exchange House</span>
+            <span class="poi-sub">Click to view project</span>
+          </div>
+        </li>
+        <li class="poi-item" onclick="focusOnPoint(51.50590, -0.01745, 'canary-wharf')">
+          <div class="poi-badge">4</div>
+          <div class="poi-info">
+            <span class="poi-name">Canary Wharf Masterplan</span>
+            <span class="poi-sub">Click to view project</span>
+          </div>
+        </li>
+        <li class="poi-item" onclick="focusOnPoint(51.545281, -0.007322, 'manhattan-loft')">
+          <div class="poi-badge">5</div>
+          <div class="poi-info">
+            <span class="poi-name">Manhattan Loft Gardens</span>
+            <span class="poi-sub">Click to view project</span>
+          </div>
+        </li>
+        <li class="poi-item" onclick="focusOnPoint(51.529806, -0.096833, 'lexicon')">
+          <div class="poi-badge">6</div>
+          <div class="poi-info">
+            <span class="poi-name">Lexicon</span>
+            <span class="poi-sub">Click to view project</span>
+          </div>
+        </li>
+        <li class="poi-item" onclick="focusOnPoint(51.514986, -0.103670, 'ludgate')">
+          <div class="poi-badge">7</div>
+          <div class="poi-info">
+            <span class="poi-name">Ludgate - 10 Fleet Place</span>
+            <span class="poi-sub">Click to view project</span>
+          </div>
+        </li>
+        <li class="poi-item" onclick="focusOnPoint(51.482353, -0.128169, 'thames-city')">
+          <div class="poi-badge">8</div>
+          <div class="poi-info">
+            <span class="poi-name">One Thames City</span>
+            <span class="poi-sub">Click to view project</span>
+          </div>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- MAP VIEWPORT -->
+    <main id="mapViewport"></main>
+
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroIntro = document.getElementById('heroIntro');
+
+      // 1. Initialize Map centered on Location 1
+      const map = L.map('mapViewport', { zoomControl: true }).setView([51.521176, -0.079924], 17);
+
+      // 2. Add CartoDB Dark Matter Basemap Tiles
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19,
+        subdomains: 'abcd',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      }).addTo(map);
+
+      // Helper to create pin badges (1 through 8)
+      function createHotspotIcon(label) {
+        return L.divIcon({
+          className: '',
+          html: `<div class="hotspot-pin">${label}</div>`,
+          iconSize: [32, 32],
+          iconAnchor: [16, 16],
+          popupAnchor: [0, -16]
+        });
+      }
+
+      const markers = {};
+
+      // 3. Define SOM Projects Data (Locations 1-8)
+      const projects = [
+        {
+          id: 'som-office',
+          number: '1',
+          title: 'SOM London Office at The Broadgate Tower',
+          lat: 51.521176,
+          lng: -0.079924,
+          photo: 'A_LondonOffice.jpg',
+          url: 'https://www.som.com/projects/som-london-office-at-the-broadgate-tower/'
+        },
+        {
+          id: 'broadgate-tower',
+          number: '2',
+          title: '201 Bishopsgate and The Broadgate Tower',
+          lat: 51.520734,
+          lng: -0.079820,
+          photo: 'B_BroadgateTower.jpg',
+          url: 'https://www.som.com/projects/201-bishopsgate-and-the-broadgate-tower/'
+        },
+        {
+          id: 'broadgate-exchange',
+          number: '3',
+          title: 'Broadgate - Exchange House',
+          lat: 51.520172,
+          lng: -0.080751,
+          photo: 'C_Exchange.jpg',
+          url: 'https://www.som.com/projects/broadgate-exchange-house/'
+        },
+        {
+          id: 'canary-wharf',
+          number: '4',
+          title: 'Canary Wharf Masterplan',
+          lat: 51.50590,
+          lng: -0.01745,
+          photo: 'D_CanaryWharf.jpg',
+          url: 'https://www.som.com/projects/canary-wharf-master-plan/'
+        },
+        {
+          id: 'manhattan-loft',
+          number: '5',
+          title: 'Manhattan Loft Gardens',
+          lat: 51.545281,
+          lng: -0.007322,
+          photo: 'E_MLG.jpg',
+          url: 'https://www.som.com/projects/manhattan-loft-gardens/'
+        },
+        {
+          id: 'lexicon',
+          number: '6',
+          title: 'Lexicon',
+          lat: 51.529806,
+          lng: -0.096833,
+          photo: 'F_Lexicon.jpg',
+          url: 'https://www.som.com/projects/lexicon/'
+        },
+        {
+          id: 'ludgate',
+          number: '7',
+          title: 'Ludgate - 10 Fleet Place',
+          lat: 51.514986,
+          lng: -0.103670,
+          photo: 'G_Ludgate.jpg',
+          url: 'https://www.som.com/projects/ludgate-10-fleet-place/'
+        },
+        {
+          id: 'thames-city',
+          number: '8',
+          title: 'One Thames City',
+          lat: 51.48235313794584,
+          lng: -0.1281689450807106,
+          photo: 'H_ThamesCity.jpg',
+          url: 'https://www.som.com/projects/thames-city/'
+        }
+      ];
+
+      // 4. Add Markers and Popups
+      projects.forEach(p => {
+        const popupContent = `
+          <div style="width: 220px;">
+            <img src="${p.photo}" alt="${p.title}" class="popup-img" onerror="this.style.display='none'" />
+            <div class="popup-body">
+              <h3 class="popup-title">${p.title}</h3>
+              <a href="${p.url}" target="_blank" rel="noopener" class="popup-link">Explore Project →</a>
+            </div>
+          </div>
+        `;
+
+        markers[p.id] = L.marker([p.lat, p.lng], { icon: createHotspotIcon(p.number) })
+          .bindPopup(popupContent)
+          .addTo(map);
+      });
+
+      // Transition from Landing View to Map centered on Location 1
+      function enterMap() {
+        heroIntro.classList.add('is-hidden');
+        map.invalidateSize();
+        focusOnPoint(51.521176, -0.079924, 'som-office');
+      }
+
+      heroIntro.addEventListener('click', enterMap);
+
+      window.showIntro = function() {
+        heroIntro.classList.remove('is-hidden');
+      };
+
+      // 5. Sidebar Navigation Jump Function
+      window.focusOnPoint = function(lat, lng, popupId) {
+        map.flyTo([lat, lng], 17, {
+          animate: true,
+          duration: 1.5
+        });
+
+        setTimeout(() => {
+          if (markers[popupId]) {
+            markers[popupId].openPopup();
+          }
+        }, 1500);
+      };
+    });
+  </script>
+</body>
+</html>
