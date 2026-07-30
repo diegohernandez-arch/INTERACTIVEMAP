@@ -15,7 +15,7 @@
       --card-bg: #111827;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --sidebar-width: 340px;
+      --sidebar-width: 360px;
       --font-family: "Benton Sans", "BentonSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -213,7 +213,7 @@
     }
 
     .poi-item {
-      padding: 0.85rem 1rem;
+      padding: 0.6rem 0.8rem;
       margin-bottom: 0.5rem;
       border-radius: 8px;
       background-color: #111827;
@@ -229,6 +229,22 @@
       background-color: #1e293b;
       border-color: #38bdf8;
       transform: translateX(-4px);
+    }
+
+    /* MENU ITEM THUMBNAIL PHOTO */
+    .poi-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #334155;
+      transition: transform 0.2s ease;
+    }
+
+    .poi-item:hover .poi-thumb {
+      transform: scale(1.05);
+      border-color: #ffffff;
     }
 
     /* SCROLLABLE EXPLORE MORE LIST ROW ITEM */
@@ -263,13 +279,13 @@
 
     /* WHITE BADGE PINS IN MENU */
     .poi-badge {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: #ffffff;
       color: #0f172a;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -280,18 +296,20 @@
     .poi-info {
       display: flex;
       flex-direction: column;
+      flex-grow: 1;
+      overflow: hidden;
     }
 
     .poi-name {
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: #ffffff;
-      line-height: 1.3;
+      line-height: 1.25;
       font-family: var(--font-family);
     }
 
     .poi-sub {
-      font-size: 0.75rem;
+      font-size: 0.725rem;
       color: #94a3b8;
       margin-top: 2px;
       font-family: var(--font-family);
@@ -434,57 +452,73 @@
         <button class="home-btn" onclick="showIntro()">← Intro View</button>
       </div>
       <ul class="poi-list">
+        
         <li class="poi-item" onclick="focusOnPoint(51.521176, -0.079924, 'som-office')">
           <div class="poi-badge">1</div>
+          <img src="A_LondonOffice.jpg" alt="SOM London Office" class="poi-thumb" onerror="this.style.display='none'" />
           <div class="poi-info">
             <span class="poi-name">SOM London Office at The Broadgate Tower</span>
             <span class="poi-sub">Click to view project</span>
           </div>
         </li>
+
         <li class="poi-item" onclick="focusOnPoint(51.520734, -0.079820, 'broadgate-tower')">
           <div class="poi-badge">2</div>
+          <img src="B_BroadgateTower.jpg" alt="Broadgate Tower" class="poi-thumb" onerror="this.style.display='none'" />
           <div class="poi-info">
             <span class="poi-name">201 Bishopsgate and The Broadgate Tower</span>
             <span class="poi-sub">Click to view project</span>
           </div>
         </li>
+
         <li class="poi-item" onclick="focusOnPoint(51.520172, -0.080751, 'broadgate-exchange')">
           <div class="poi-badge">3</div>
+          <img src="C_Exchange.jpg" alt="Exchange House" class="poi-thumb" onerror="this.style.display='none'" />
           <div class="poi-info">
             <span class="poi-name">Broadgate - Exchange House</span>
             <span class="poi-sub">Click to view project</span>
           </div>
         </li>
+
         <li class="poi-item" onclick="focusOnPoint(51.50590, -0.01745, 'canary-wharf')">
           <div class="poi-badge">4</div>
+          <img src="D_CanaryWharf.jpg" alt="Canary Wharf Masterplan" class="poi-thumb" onerror="this.style.display='none'" />
           <div class="poi-info">
             <span class="poi-name">Canary Wharf Masterplan</span>
             <span class="poi-sub">Click to view project</span>
           </div>
         </li>
+
         <li class="poi-item" onclick="focusOnPoint(51.545281, -0.007322, 'manhattan-loft')">
           <div class="poi-badge">5</div>
+          <img src="E_MLG.jpg" alt="Manhattan Loft Gardens" class="poi-thumb" onerror="this.style.display='none'" />
           <div class="poi-info">
             <span class="poi-name">Manhattan Loft Gardens</span>
             <span class="poi-sub">Click to view project</span>
           </div>
         </li>
+
         <li class="poi-item" onclick="focusOnPoint(51.529806, -0.096833, 'lexicon')">
           <div class="poi-badge">6</div>
+          <img src="F_Lexicon.jpg" alt="Lexicon" class="poi-thumb" onerror="this.style.display='none'" />
           <div class="poi-info">
             <span class="poi-name">Lexicon</span>
             <span class="poi-sub">Click to view project</span>
           </div>
         </li>
+
         <li class="poi-item" onclick="focusOnPoint(51.514986, -0.103670, 'ludgate')">
           <div class="poi-badge">7</div>
+          <img src="G_Ludgate.jpg" alt="Ludgate 10 Fleet Place" class="poi-thumb" onerror="this.style.display='none'" />
           <div class="poi-info">
             <span class="poi-name">Ludgate - 10 Fleet Place</span>
             <span class="poi-sub">Click to view project</span>
           </div>
         </li>
+
         <li class="poi-item" onclick="focusOnPoint(51.482353, -0.128169, 'thames-city')">
           <div class="poi-badge">8</div>
+          <img src="H_ThamesCity.jpg" alt="One Thames City" class="poi-thumb" onerror="this.style.display='none'" />
           <div class="poi-info">
             <span class="poi-name">One Thames City</span>
             <span class="poi-sub">Click to view project</span>
