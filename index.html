@@ -10,18 +10,19 @@
 
   <style>
     :root {
-      --primary-color: #ef4444; /* Vibrant Red */
-      --primary-hover: #dc2626;
-      --card-bg: #1e293b;
+      --primary-color: #ffffff;
+      --menu-bg: #000000;      /* Pure Black Sidebar Menu */
+      --card-bg: #111827;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --sidebar-width: 340px;
+      --font-family: "Benton Sans", "BentonSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-family);
       background-color: #000000;
       color: var(--text-main);
       height: 100vh;
@@ -48,7 +49,6 @@
       overflow: hidden;
     }
 
-    /* Crisp Image Fitted Exactly on Solid Black Background */
     .hero-intro::after {
       content: '';
       position: absolute;
@@ -67,20 +67,21 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background-color: var(--primary-color);
-      color: #ffffff;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: var(--font-family);
       font-size: 1.05rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 0.9rem 2rem;
       border-radius: 8px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
       transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     .hero-btn:hover {
-      background-color: var(--primary-hover);
+      background-color: #e2e8f0;
       transform: translateY(-2px);
     }
 
@@ -92,53 +93,116 @@
 
     /* MAIN APP CONTAINER */
     .app-container {
-      display: flex;
+      position: relative;
       width: 100vw;
       height: 100vh;
+      overflow: hidden;
     }
 
-    /* SIDEBAR */
-    .sidebar {
-      width: var(--sidebar-width);
+    /* MAP OVERLAY MESSAGE (2-SECOND FADE OUT) */
+    .map-overlay-message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid #334155;
+      padding: 1.25rem 2.5rem;
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .map-overlay-message.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* 3-LINE HAMBURGER TOGGLE BUTTON (TOP-RIGHT) */
+    .menu-toggle-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 1001;
+      background-color: #000000;
+      color: #ffffff;
+      border: 1px solid #334155;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    .menu-toggle-btn:hover {
       background-color: #1e293b;
-      color: #f8fafc;
+      border-color: #64748b;
+      transform: scale(1.05);
+    }
+
+    /* SIDEBAR (RIGHT-ALIGNED & HIDDEN BY DEFAULT) */
+    .sidebar {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background-color: var(--menu-bg);
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       z-index: 1000;
-      box-shadow: 4px 0 15px rgba(0, 0, 0, 0.3);
-      flex-shrink: 0;
+      box-shadow: -4px 0 25px rgba(0, 0, 0, 0.85);
+      border-left: 1px solid #1e293b;
+      transform: translateX(100%); /* Hides sidebar to the right */
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar.is-open {
+      transform: translateX(0); /* Slides in from the right */
     }
 
     .sidebar-header {
       padding: 1.25rem 1rem;
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid #1e293b;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
     }
 
-    .sidebar-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 0.5px;
-    }
-
     .home-btn {
-      background: #334155;
+      background: #1e293b;
       color: #94a3b8;
-      border: none;
-      padding: 0.35rem 0.6rem;
+      border: 1px solid #334155;
+      padding: 0.4rem 0.8rem;
       border-radius: 6px;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      font-family: var(--font-family);
       transition: all 0.2s ease;
     }
 
     .home-btn:hover {
-      background: var(--primary-color);
-      color: #ffffff;
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
     }
 
     .poi-list {
@@ -152,7 +216,8 @@
       padding: 0.85rem 1rem;
       margin-bottom: 0.5rem;
       border-radius: 8px;
-      background-color: #334155;
+      background-color: #111827;
+      border: 1px solid #1f2937;
       cursor: pointer;
       transition: all 0.2s ease;
       display: flex;
@@ -161,22 +226,55 @@
     }
 
     .poi-item:hover {
-      background-color: var(--primary-color);
-      transform: translateX(4px);
+      background-color: #1e293b;
+      border-color: #38bdf8;
+      transform: translateX(-4px);
     }
 
+    /* SCROLLABLE EXPLORE MORE LIST ROW ITEM */
+    .poi-item.explore-item {
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+      background-color: #000000;
+      border: 1px solid #334155;
+      padding: 0;
+    }
+
+    .poi-item.explore-item:hover {
+      background-color: #1e293b;
+      border-color: #64748b;
+      transform: none;
+    }
+
+    .explore-more-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 0.9rem 1rem;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-family);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* WHITE BADGE PINS IN MENU */
     .poi-badge {
       width: 26px;
       height: 26px;
       border-radius: 50%;
       background: #ffffff;
-      color: var(--primary-color);
-      font-weight: bold;
+      color: #0f172a;
+      font-weight: 800;
       font-size: 0.85rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
     }
 
     .poi-info {
@@ -189,45 +287,53 @@
       font-weight: 600;
       color: #ffffff;
       line-height: 1.3;
+      font-family: var(--font-family);
     }
 
     .poi-sub {
       font-size: 0.75rem;
       color: #94a3b8;
       margin-top: 2px;
+      font-family: var(--font-family);
+    }
+
+    .poi-item:hover .poi-sub {
+      color: #f1f5f9;
     }
 
     /* MAP VIEWPORT */
     #mapViewport {
-      flex-grow: 1;
+      width: 100vw;
       height: 100vh;
       background-color: #0f172a;
     }
 
-    /* RED HOTSPOT PINS */
+    /* WHITE HOTSPOT MAP PINS */
     .hotspot-pin {
       position: relative;
       width: 32px;
       height: 32px;
-      background: linear-gradient(135deg, #ef4444, #f87171);
-      color: #ffffff;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: var(--font-family);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #ffffff;
+      border: 2px solid #0f172a;
       border-radius: 50%;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.5);
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.4);
     }
 
+    /* White Pulse Wave */
     .hotspot-pin::after {
       content: '';
       position: absolute;
       top: -6px; left: -6px; right: -6px; bottom: -6px;
       border-radius: 50%;
-      background-color: rgba(239, 68, 68, 0.4);
+      background-color: rgba(255, 255, 255, 0.4);
       animation: pulse-wave 2s infinite;
       z-index: -1;
     }
@@ -242,9 +348,10 @@
       background: var(--card-bg);
       border-radius: 10px;
       padding: 0.25rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
       overflow: hidden;
       color: #ffffff;
+      font-family: var(--font-family);
     }
 
     .leaflet-popup-tip {
@@ -269,28 +376,34 @@
       color: #ffffff;
       margin-bottom: 0.5rem;
       line-height: 1.3;
+      font-family: var(--font-family);
     }
 
     .popup-link {
       display: inline-block;
       width: 100%;
       text-align: center;
-      background-color: var(--primary-color);
-      color: #ffffff;
+      background-color: #ffffff;
+      color: #000000;
       text-decoration: none;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 0.5rem 0.6rem;
       border-radius: 6px;
+      font-family: var(--font-family);
       transition: background-color 0.2s ease;
     }
 
-    .popup-link:hover { background-color: var(--primary-hover); }
+    .popup-link:hover { background-color: #e2e8f0; }
 
     @media (max-width: 768px) {
       .hero-intro { padding: 2rem 1.5rem; }
-      .app-container { flex-direction: column-reverse; }
-      .sidebar { width: 100%; height: 240px; }
+      .sidebar { width: 100%; }
+      .map-overlay-message {
+        font-size: 1rem;
+        padding: 1rem 1.5rem;
+        width: 85%;
+      }
     }
   </style>
 </head>
@@ -305,10 +418,19 @@
 
   <div class="app-container">
     
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <!-- 2-SECOND MAP MESSAGE OVERLAY -->
+    <div class="map-overlay-message" id="mapOverlayMsg">
+      SOM EXPERTISE IN LONDON
+    </div>
+
+    <!-- 3-LINE HAMBURGER TOGGLE BUTTON -->
+    <button class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleSidebar()" title="Toggle Menu">
+      ☰
+    </button>
+
+    <!-- RIGHT-ALIGNED SIDEBAR MENU -->
+    <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <h2 class="sidebar-title">Expertise</h2>
         <button class="home-btn" onclick="showIntro()">← Intro View</button>
       </div>
       <ul class="poi-list">
@@ -368,6 +490,13 @@
             <span class="poi-sub">Click to view project</span>
           </div>
         </li>
+
+        <!-- SCROLLABLE 9TH ITEM FOR EXTERNAL CTA -->
+        <li class="poi-item explore-item">
+          <a href="https://www.som.com/expertise/" target="_blank" rel="noopener" class="explore-more-btn">
+            EXPLORE MORE OF SOM →
+          </a>
+        </li>
       </ul>
     </aside>
 
@@ -382,6 +511,8 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const heroIntro = document.getElementById('heroIntro');
+      const sidebar = document.getElementById('sidebar');
+      const mapOverlayMsg = document.getElementById('mapOverlayMsg');
 
       // 1. Initialize Map centered on Location 1
       const map = L.map('mapViewport', { zoomControl: true }).setView([51.521176, -0.079924], 17);
@@ -393,7 +524,7 @@
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
       }).addTo(map);
 
-      // Helper to create pin badges (1 through 8)
+      // Helper to create white pin badges (1 through 8)
       function createHotspotIcon(label) {
         return L.divIcon({
           className: '',
@@ -499,21 +630,41 @@
           .addTo(map);
       });
 
+      // Menu Toggle Function
+      window.toggleSidebar = function() {
+        sidebar.classList.toggle('is-open');
+      };
+
+      // Helper to trigger 2-second map overlay
+      function triggerOverlayMessage() {
+        mapOverlayMsg.classList.add('is-active');
+        setTimeout(() => {
+          mapOverlayMsg.classList.remove('is-active');
+        }, 2000);
+      }
+
       // Transition from Landing View to Map centered on Location 1
       function enterMap() {
         heroIntro.classList.add('is-hidden');
         map.invalidateSize();
         focusOnPoint(51.521176, -0.079924, 'som-office');
+        triggerOverlayMessage();
       }
 
       heroIntro.addEventListener('click', enterMap);
 
       window.showIntro = function() {
+        sidebar.classList.remove('is-open');
         heroIntro.classList.remove('is-hidden');
       };
 
       // 5. Sidebar Navigation Jump Function
       window.focusOnPoint = function(lat, lng, popupId) {
+        // Auto-close sidebar on mobile after choosing a project
+        if (window.innerWidth <= 768) {
+          sidebar.classList.remove('is-open');
+        }
+
         map.flyTo([lat, lng], 17, {
           animate: true,
           duration: 1.5
