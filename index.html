@@ -170,12 +170,12 @@
       z-index: 1000;
       box-shadow: -4px 0 25px rgba(0, 0, 0, 0.85);
       border-left: 1px solid #1e293b;
-      transform: translateX(100%); /* Hides sidebar to the right */
+      transform: translateX(100%);
       transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .sidebar.is-open {
-      transform: translateX(0); /* Slides in from the right */
+      transform: translateX(0);
     }
 
     .sidebar-header {
@@ -319,11 +319,16 @@
       color: #f1f5f9;
     }
 
-    /* MAP VIEWPORT */
+    /* MAP VIEWPORT & DARK FILTER ON BASEMAP TILES */
     #mapViewport {
       width: 100vw;
       height: 100vh;
-      background-color: #0f172a;
+      background-color: #090d16;
+    }
+
+    /* Applies dark theme directly to free OpenStreetMap tiles without an API key */
+    .leaflet-tile-pane {
+      filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7);
     }
 
     /* WHITE HOTSPOT MAP PINS */
@@ -551,10 +556,10 @@
       // 1. Initialize Map centered on Location 1
       const map = L.map('mapViewport', { zoomControl: true }).setView([51.521176, -0.079924], 17);
 
-      // 2. Add TRUE CARTO Dark Matter Tile Layer (Direct Keyless Open CDN)
-      L.tileLayer('https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      // 2. Direct OpenStreetMap CDN (Always 100% Free, Keyless, & Never Blocked)
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
 
       // Helper to create white pin badges (1 through 8)
@@ -693,7 +698,6 @@
 
       // 5. Sidebar Navigation Jump Function
       window.focusOnPoint = function(lat, lng, popupId) {
-        // Auto-close sidebar on mobile after choosing a project
         if (window.innerWidth <= 768) {
           sidebar.classList.remove('is-open');
         }
