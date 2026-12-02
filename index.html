@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOM London Projects</title>
+  <title>SOM Global Expertise Map</title>
   
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -11,11 +11,11 @@
   <style>
     :root {
       --primary-color: #ffffff;
-      --menu-bg: #000000;      /* Pure Black Sidebar Menu */
+      --menu-bg: #000000;
       --card-bg: #111827;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --sidebar-width: 360px;
+      --sidebar-width: 380px;
       --font-family: "Benton Sans", "BentonSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -179,11 +179,12 @@
     }
 
     .sidebar-header {
-      padding: 1.25rem 1rem;
+      padding: 1.15rem 1rem;
       border-bottom: 1px solid #1e293b;
       display: flex;
       justify-content: flex-start;
       align-items: center;
+      gap: 0.75rem;
     }
 
     .home-btn {
@@ -200,6 +201,40 @@
     }
 
     .home-btn:hover {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    /* REGION FILTER BAR */
+    .region-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.75rem 0.75rem;
+      border-bottom: 1px solid #1e293b;
+      background-color: #09090b;
+    }
+
+    .region-chip {
+      background: #18181b;
+      color: #a1a1aa;
+      border: 1px solid #27272a;
+      padding: 0.32rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-family);
+      transition: all 0.15s ease;
+    }
+
+    .region-chip:hover {
+      border-color: #71717a;
+      color: #ffffff;
+    }
+
+    .region-chip.active {
       background: #ffffff;
       color: #000000;
       border-color: #ffffff;
@@ -285,7 +320,7 @@
       background: #ffffff;
       color: #0f172a;
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -309,7 +344,7 @@
     }
 
     .poi-sub {
-      font-size: 0.725rem;
+      font-size: 0.72rem;
       color: #94a3b8;
       margin-top: 2px;
       font-family: var(--font-family);
@@ -326,7 +361,7 @@
       background-color: #181818;
     }
 
-    /* HIGH-CONTRAST ARCHITECTURAL MONOCHROME FILTER (Matches your JSON style) */
+    /* HIGH-CONTRAST ARCHITECTURAL MONOCHROME FILTER */
     .leaflet-tile-pane {
       filter: grayscale(100%) contrast(185%) brightness(115%);
     }
@@ -334,12 +369,12 @@
     /* WHITE HOTSPOT MAP PINS */
     .hotspot-pin {
       position: relative;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       background: #ffffff;
       color: #000000;
       font-family: var(--font-family);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -350,7 +385,6 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
     }
 
-    /* White Pulse Wave */
     .hotspot-pin::after {
       content: '';
       position: absolute;
@@ -394,13 +428,29 @@
       padding: 0.75rem 0.5rem 0.25rem 0.5rem;
     }
 
+    .popup-region-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      margin-bottom: 0.25rem;
+    }
+
     .popup-title {
       font-size: 0.95rem;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.25rem;
       line-height: 1.3;
       font-family: var(--font-family);
+    }
+
+    .popup-location {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-bottom: 0.65rem;
     }
 
     .popup-link {
@@ -444,7 +494,7 @@
     
     <!-- 2-SECOND MAP MESSAGE OVERLAY -->
     <div class="map-overlay-message" id="mapOverlayMsg">
-      SOM EXPERTISE IN LONDON
+      SOM EXPERTISE WORLDWIDE
     </div>
 
     <!-- 3-LINE HAMBURGER TOGGLE BUTTON -->
@@ -457,87 +507,20 @@
       <div class="sidebar-header">
         <button class="home-btn" onclick="showIntro()">← Intro View</button>
       </div>
-      <ul class="poi-list">
-        
-        <li class="poi-item" onclick="focusOnPoint(51.521176, -0.079924, 'som-office')">
-          <div class="poi-badge">1</div>
-          <img src="A_LondonOffice.jpg" alt="SOM London Office" class="poi-thumb" onerror="this.style.display='none'" />
-          <div class="poi-info">
-            <span class="poi-name">SOM London Office at The Broadgate Tower</span>
-            <span class="poi-sub">Click to view project</span>
-          </div>
-        </li>
 
-        <li class="poi-item" onclick="focusOnPoint(51.520734, -0.079820, 'broadgate-tower')">
-          <div class="poi-badge">2</div>
-          <img src="B_BroadgateTower.jpg" alt="Broadgate Tower" class="poi-thumb" onerror="this.style.display='none'" />
-          <div class="poi-info">
-            <span class="poi-name">201 Bishopsgate and The Broadgate Tower</span>
-            <span class="poi-sub">Click to view project</span>
-          </div>
-        </li>
+      <!-- REGION CATEGORY FILTERS -->
+      <div class="region-filters" id="regionFilters">
+        <button class="region-chip active" data-region="All">All</button>
+        <button class="region-chip" data-region="Europe">Europe</button>
+        <button class="region-chip" data-region="North America">North America</button>
+        <button class="region-chip" data-region="Asia">Asia</button>
+        <button class="region-chip" data-region="Middle East">Middle East</button>
+        <button class="region-chip" data-region="Africa">Africa</button>
+        <button class="region-chip" data-region="Oceania">Oceania</button>
+      </div>
 
-        <li class="poi-item" onclick="focusOnPoint(51.520172, -0.080751, 'broadgate-exchange')">
-          <div class="poi-badge">3</div>
-          <img src="C_Exchange.jpg" alt="Exchange House" class="poi-thumb" onerror="this.style.display='none'" />
-          <div class="poi-info">
-            <span class="poi-name">Broadgate - Exchange House</span>
-            <span class="poi-sub">Click to view project</span>
-          </div>
-        </li>
-
-        <li class="poi-item" onclick="focusOnPoint(51.50590, -0.01745, 'canary-wharf')">
-          <div class="poi-badge">4</div>
-          <img src="D_CanaryWharf.jpg" alt="Canary Wharf Masterplan" class="poi-thumb" onerror="this.style.display='none'" />
-          <div class="poi-info">
-            <span class="poi-name">Canary Wharf Masterplan</span>
-            <span class="poi-sub">Click to view project</span>
-          </div>
-        </li>
-
-        <li class="poi-item" onclick="focusOnPoint(51.545281, -0.007322, 'manhattan-loft')">
-          <div class="poi-badge">5</div>
-          <img src="E_MLG.jpg" alt="Manhattan Loft Gardens" class="poi-thumb" onerror="this.style.display='none'" />
-          <div class="poi-info">
-            <span class="poi-name">Manhattan Loft Gardens</span>
-            <span class="poi-sub">Click to view project</span>
-          </div>
-        </li>
-
-        <li class="poi-item" onclick="focusOnPoint(51.529806, -0.096833, 'lexicon')">
-          <div class="poi-badge">6</div>
-          <img src="F_Lexicon.jpg" alt="Lexicon" class="poi-thumb" onerror="this.style.display='none'" />
-          <div class="poi-info">
-            <span class="poi-name">Lexicon</span>
-            <span class="poi-sub">Click to view project</span>
-          </div>
-        </li>
-
-        <li class="poi-item" onclick="focusOnPoint(51.514986, -0.103670, 'ludgate')">
-          <div class="poi-badge">7</div>
-          <img src="G_Ludgate.jpg" alt="Ludgate 10 Fleet Place" class="poi-thumb" onerror="this.style.display='none'" />
-          <div class="poi-info">
-            <span class="poi-name">Ludgate - 10 Fleet Place</span>
-            <span class="poi-sub">Click to view project</span>
-          </div>
-        </li>
-
-        <li class="poi-item" onclick="focusOnPoint(51.482353, -0.128169, 'thames-city')">
-          <div class="poi-badge">8</div>
-          <img src="H_ThamesCity.jpg" alt="One Thames City" class="poi-thumb" onerror="this.style.display='none'" />
-          <div class="poi-info">
-            <span class="poi-name">One Thames City</span>
-            <span class="poi-sub">Click to view project</span>
-          </div>
-        </li>
-
-        <!-- SCROLLABLE 9TH ITEM FOR EXTERNAL CTA -->
-        <li class="poi-item explore-item">
-          <a href="https://www.som.com/expertise/" target="_blank" rel="noopener" class="explore-more-btn">
-            EXPLORE MORE OF SOM →
-          </a>
-        </li>
-      </ul>
+      <!-- DYNAMIC PROJECT LIST -->
+      <ul class="poi-list" id="poiList"></ul>
     </aside>
 
     <!-- MAP VIEWPORT -->
@@ -553,129 +536,163 @@
       const heroIntro = document.getElementById('heroIntro');
       const sidebar = document.getElementById('sidebar');
       const mapOverlayMsg = document.getElementById('mapOverlayMsg');
+      const poiList = document.getElementById('poiList');
+      const regionButtons = document.querySelectorAll('.region-chip');
 
-      // 1. Initialize Map centered on Location 1
-      const map = L.map('mapViewport', { zoomControl: true }).setView([51.521176, -0.079924], 16);
+      // 1. Initialize Map centered on London
+      const map = L.map('mapViewport', { zoomControl: true }).setView([51.521176, -0.079924], 15);
 
-      // 2. Label-Free Architectural Base Layer (No text labels, no API key required)
-      // Notice we omitted the Reference labels layer to match your "visibility: off" style!
+      // 2. Keyless Label-Free Dark Architectural Basemap
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 16,
         attribution: 'Tiles &copy; Esri'
       }).addTo(map);
 
-      // Helper to create white pin badges (1 through 8)
       function createHotspotIcon(label) {
         return L.divIcon({
           className: '',
           html: `<div class="hotspot-pin">${label}</div>`,
-          iconSize: [32, 32],
-          iconAnchor: [16, 16],
-          popupAnchor: [0, -16]
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          popupAnchor: [0, -15]
         });
       }
 
-      const markers = {};
-
-      // 3. Define SOM Projects Data (Locations 1-8)
+      // 3. SOM Projects Dataset Categorized by Region (London + Global SOM Expertise)
       const projects = [
-        {
-          id: 'som-office',
-          number: '1',
-          title: 'SOM London Office at The Broadgate Tower',
-          lat: 51.521176,
-          lng: -0.079924,
-          photo: 'A_LondonOffice.jpg',
-          url: 'https://www.som.com/projects/som-london-office-at-the-broadgate-tower/'
-        },
-        {
-          id: 'broadgate-tower',
-          number: '2',
-          title: '201 Bishopsgate and The Broadgate Tower',
-          lat: 51.520734,
-          lng: -0.079820,
-          photo: 'B_BroadgateTower.jpg',
-          url: 'https://www.som.com/projects/201-bishopsgate-and-the-broadgate-tower/'
-        },
-        {
-          id: 'broadgate-exchange',
-          number: '3',
-          title: 'Broadgate - Exchange House',
-          lat: 51.520172,
-          lng: -0.080751,
-          photo: 'C_Exchange.jpg',
-          url: 'https://www.som.com/projects/broadgate-exchange-house/'
-        },
-        {
-          id: 'canary-wharf',
-          number: '4',
-          title: 'Canary Wharf Masterplan',
-          lat: 51.50590,
-          lng: -0.01745,
-          photo: 'D_CanaryWharf.jpg',
-          url: 'https://www.som.com/projects/canary-wharf-master-plan/'
-        },
-        {
-          id: 'manhattan-loft',
-          number: '5',
-          title: 'Manhattan Loft Gardens',
-          lat: 51.545281,
-          lng: -0.007322,
-          photo: 'E_MLG.jpg',
-          url: 'https://www.som.com/projects/manhattan-loft-gardens/'
-        },
-        {
-          id: 'lexicon',
-          number: '6',
-          title: 'Lexicon',
-          lat: 51.529806,
-          lng: -0.096833,
-          photo: 'F_Lexicon.jpg',
-          url: 'https://www.som.com/projects/lexicon/'
-        },
-        {
-          id: 'ludgate',
-          number: '7',
-          title: 'Ludgate - 10 Fleet Place',
-          lat: 51.514986,
-          lng: -0.103670,
-          photo: 'G_Ludgate.jpg',
-          url: 'https://www.som.com/projects/ludgate-10-fleet-place/'
-        },
-        {
-          id: 'thames-city',
-          number: '8',
-          title: 'One Thames City',
-          lat: 51.48235313794584,
-          lng: -0.1281689450807106,
-          photo: 'H_ThamesCity.jpg',
-          url: 'https://www.som.com/projects/thames-city/'
-        }
+        // EUROPE (London Portfolio + Key European Works)
+        { id: 'som-office', region: 'Europe', city: 'London, United Kingdom', title: 'SOM London Office at The Broadgate Tower', lat: 51.521176, lng: -0.079924, photo: 'A_LondonOffice.jpg', url: 'https://www.som.com/projects/som-london-office-at-the-broadgate-tower/' },
+        { id: 'broadgate-tower', region: 'Europe', city: 'London, United Kingdom', title: '201 Bishopsgate and The Broadgate Tower', lat: 51.520734, lng: -0.079820, photo: 'B_BroadgateTower.jpg', url: 'https://www.som.com/projects/201-bishopsgate-and-the-broadgate-tower/' },
+        { id: 'broadgate-exchange', region: 'Europe', city: 'London, United Kingdom', title: 'Broadgate - Exchange House', lat: 51.520172, lng: -0.080751, photo: 'C_Exchange.jpg', url: 'https://www.som.com/projects/broadgate-exchange-house/' },
+        { id: 'canary-wharf', region: 'Europe', city: 'London, United Kingdom', title: 'Canary Wharf Masterplan', lat: 51.50590, lng: -0.01745, photo: 'D_CanaryWharf.jpg', url: 'https://www.som.com/projects/canary-wharf-master-plan/' },
+        { id: 'manhattan-loft', region: 'Europe', city: 'London, United Kingdom', title: 'Manhattan Loft Gardens', lat: 51.545281, lng: -0.007322, photo: 'E_MLG.jpg', url: 'https://www.som.com/projects/manhattan-loft-gardens/' },
+        { id: 'lexicon', region: 'Europe', city: 'London, United Kingdom', title: 'Lexicon', lat: 51.529806, lng: -0.096833, photo: 'F_Lexicon.jpg', url: 'https://www.som.com/projects/lexicon/' },
+        { id: 'ludgate', region: 'Europe', city: 'London, United Kingdom', title: 'Ludgate - 10 Fleet Place', lat: 51.514986, lng: -0.103670, photo: 'G_Ludgate.jpg', url: 'https://www.som.com/projects/ludgate-10-fleet-place/' },
+        { id: 'thames-city', region: 'Europe', city: 'London, United Kingdom', title: 'One Thames City', lat: 51.482353, lng: -0.128169, photo: 'H_ThamesCity.jpg', url: 'https://www.som.com/projects/thames-city/' },
+        { id: 'olympic-village-milan', region: 'Europe', city: 'Milan, Italy', title: 'Porta Romana Olympic Village', lat: 45.4486, lng: 9.2057, photo: '', url: 'https://www.som.com/projects/porta-romana-olympic-village/' },
+
+        // NORTH AMERICA
+        { id: 'one-wtc', region: 'North America', city: 'New York, New York, United States', title: 'One World Trade Center', lat: 40.7127, lng: -74.0134, photo: '', url: 'https://www.som.com/projects/one-world-trade-center/' },
+        { id: 'ny-climate-exchange', region: 'North America', city: 'New York, New York, United States', title: 'The New York Climate Exchange', lat: 40.6895, lng: -74.0168, photo: '', url: 'https://www.som.com/projects/the-new-york-climate-exchange/' },
+        { id: '400-lake-shore', region: 'North America', city: 'Chicago, Illinois, United States', title: '400 Lake Shore Drive', lat: 41.8902, lng: -87.6131, photo: '', url: 'https://www.som.com/projects/400-lake-shore-drive/' },
+        { id: 'detroit-riverfront', region: 'North America', city: 'Detroit, Michigan, United States', title: 'Detroit East Riverfront Framework Plan', lat: 42.3342, lng: -83.0185, photo: '', url: 'https://www.som.com/projects/detroit-east-riverfront-framework-plan/' },
+        { id: 'marta-five-points', region: 'North America', city: 'Atlanta, Georgia, United States', title: 'MARTA Five Points Station', lat: 33.7540, lng: -84.3915, photo: '', url: 'https://www.som.com/projects/marta-five-points-station/' },
+        { id: 'roper-hospital', region: 'North America', city: 'Charleston, South Carolina, United States', title: 'Roper Hospital Relocation & Master Plan', lat: 32.8981, lng: -80.0252, photo: '', url: 'https://www.som.com/projects/roper-hospital-relocation-and-master-plan/' },
+        { id: 'ucsb-housing', region: 'North America', city: 'Santa Barbara, California, United States', title: 'UC Santa Barbara - East Campus Student Housing', lat: 34.4140, lng: -119.8489, photo: '', url: 'https://www.som.com/projects/uc-santa-barbara-east-campus-student-housing/' },
+        { id: 'basin-studios', region: 'North America', city: 'Toronto, Ontario, Canada', title: 'Basin Studios', lat: 43.6532, lng: -79.3426, photo: '', url: 'https://www.som.com/projects/basin-studios/' },
+
+        // ASIA
+        { id: 'the-skywaters', region: 'Asia', city: 'Singapore', title: 'The Skywaters', lat: 1.2753, lng: 103.8442, photo: '', url: 'https://www.som.com/projects/the-skywaters/' },
+        { id: 'hkust-medical', region: 'Asia', city: 'Hong Kong', title: 'HKUST Medical Education and Research Complex', lat: 22.3364, lng: 114.2655, photo: '', url: 'https://www.som.com/projects/hkust-medical-education-and-research-complex/' },
+        { id: 'suzhou-supertall', region: 'Asia', city: 'Suzhou, Jiangsu, China', title: 'China Overseas Suzhou Supertall', lat: 31.3186, lng: 120.6744, photo: '', url: 'https://www.som.com/projects/china-overseas-suzhou-supertall/' },
+        { id: 'hangzhou-cloud-gate', region: 'Asia', city: 'Hangzhou, Zhejiang, China', title: 'Perennial Hangzhou Cloud Gate Center', lat: 30.2875, lng: 120.0031, photo: '', url: 'https://www.som.com/projects/perennial-hangzhou-cloud-gate-center/' },
+        { id: 'phu-quoc-apec', region: 'Asia', city: 'Phu Quoc, Vietnam', title: 'Phu Quoc APEC 2027 Strategic Vision Plan', lat: 10.2899, lng: 103.9840, photo: '', url: 'https://www.som.com/projects/phu-quoc-apec-2027-strategic-vision-plan/' },
+
+        // MIDDLE EAST
+        { id: 'burj-khalifa', region: 'Middle East', city: 'Dubai, United Arab Emirates', title: 'Burj Khalifa', lat: 25.1972, lng: 55.2744, photo: '', url: 'https://www.som.com/projects/burj-khalifa/' },
+        { id: 'al-rajhi-bank', region: 'Middle East', city: 'Riyadh, Saudi Arabia', title: 'Al Rajhi Bank Headquarters', lat: 24.6905, lng: 46.6852, photo: '', url: 'https://www.som.com/projects/al-rajhi-bank-headquarters/' },
+
+        // AFRICA
+        { id: 'national-cancer-institute', region: 'Africa', city: 'Giza, Egypt', title: 'New National Cancer Institute – Egypt', lat: 29.9602, lng: 31.0289, photo: '', url: 'https://www.som.com/projects/new-national-cancer-institute-egypt/' },
+
+        // OCEANIA
+        { id: 'mandarin-centre', region: 'Oceania', city: 'Sydney, New South Wales, Australia', title: 'Mandarin Centre Redevelopment', lat: -33.7969, lng: 151.1835, photo: '', url: 'https://www.som.com/projects/mandarin-centre-redevelopment/' }
       ];
 
-      // 4. Add Markers and Popups
-      projects.forEach(p => {
-        const popupContent = `
-          <div style="width: 220px;">
-            <img src="${p.photo}" alt="${p.title}" class="popup-img" onerror="this.style.display='none'" />
-            <div class="popup-body">
-              <h3 class="popup-title">${p.title}</h3>
-              <a href="${p.url}" target="_blank" rel="noopener" class="popup-link">Explore Project →</a>
-            </div>
-          </div>
-        `;
+      const markers = {};
+      const markerGroup = L.featureGroup().addTo(map);
 
-        markers[p.id] = L.marker([p.lat, p.lng], { icon: createHotspotIcon(p.number) })
-          .bindPopup(popupContent)
-          .addTo(map);
+      // 4. Render Map Pins & Sidebar Menu by Region
+      function renderProjects(selectedRegion = 'All') {
+        markerGroup.clearLayers();
+        poiList.innerHTML = '';
+
+        const filtered = selectedRegion === 'All'
+          ? projects
+          : projects.filter(p => p.region === selectedRegion);
+
+        filtered.forEach((p, idx) => {
+          const displayNum = idx + 1;
+
+          // Popup Content
+          const imgHtml = p.photo
+            ? `<img src="${p.photo}" alt="${p.title}" class="popup-img" onerror="this.style.display='none'" />`
+            : '';
+
+          const popupContent = `
+            <div style="width: 225px;">
+              ${imgHtml}
+              <div class="popup-body">
+                <span class="popup-region-tag">${p.region}</span>
+                <h3 class="popup-title">${p.title}</h3>
+                <p class="popup-location">${p.city}</p>
+                <a href="${p.url}" target="_blank" rel="noopener" class="popup-link">Explore Project →</a>
+              </div>
+            </div>
+          `;
+
+          const marker = L.marker([p.lat, p.lng], { icon: createHotspotIcon(displayNum) })
+            .bindPopup(popupContent)
+            .addTo(markerGroup);
+
+          markers[p.id] = marker;
+
+          // Sidebar List Item
+          const li = document.createElement('li');
+          li.className = 'poi-item';
+          li.onclick = () => focusOnPoint(p.lat, p.lng, p.id);
+
+          const thumbHtml = p.photo
+            ? `<img src="${p.photo}" alt="${p.title}" class="poi-thumb" onerror="this.style.display='none'" />`
+            : '';
+
+          li.innerHTML = `
+            <div class="poi-badge">${displayNum}</div>
+            ${thumbHtml}
+            <div class="poi-info">
+              <span class="poi-name">${p.title}</span>
+              <span class="poi-sub">${p.city}</span>
+            </div>
+          `;
+          poiList.appendChild(li);
+        });
+
+        // Append "EXPLORE MORE OF SOM" CTA Row at bottom of list
+        const ctaLi = document.createElement('li');
+        ctaLi.className = 'poi-item explore-item';
+        ctaLi.innerHTML = `
+          <a href="https://www.som.com/expertise/" target="_blank" rel="noopener" class="explore-more-btn">
+            EXPLORE ALL 550+ PROJECTS ON SOM.COM →
+          </a>
+        `;
+        poiList.appendChild(ctaLi);
+
+        // Fit map bounds to show all filtered projects if changing region
+        if (filtered.length > 0 && selectedRegion !== 'All') {
+          map.fitBounds(markerGroup.getBounds(), { padding: [60, 60], maxZoom: 15 });
+        } else if (selectedRegion === 'All') {
+          map.setView([25.0, 15.0], 2);
+        }
+      }
+
+      // Region Filter Click Handlers
+      regionButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          regionButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderProjects(btn.dataset.region);
+        });
       });
+
+      // Initial render (default to All, then zoom into London on start)
+      renderProjects('All');
+      map.setView([51.521176, -0.079924], 15);
 
       // Menu Toggle Function
       window.toggleSidebar = function() {
         sidebar.classList.toggle('is-open');
       };
 
-      // Helper to trigger 2-second map overlay
       function triggerOverlayMessage() {
         mapOverlayMsg.classList.add('is-active');
         setTimeout(() => {
@@ -683,7 +700,6 @@
         }, 2000);
       }
 
-      // Transition from Landing View to Map centered on Location 1
       function enterMap() {
         heroIntro.classList.add('is-hidden');
         map.invalidateSize();
@@ -698,13 +714,12 @@
         heroIntro.classList.remove('is-hidden');
       };
 
-      // 5. Sidebar Navigation Jump Function
       window.focusOnPoint = function(lat, lng, popupId) {
         if (window.innerWidth <= 768) {
           sidebar.classList.remove('is-open');
         }
 
-        map.flyTo([lat, lng], 16, {
+        map.flyTo([lat, lng], 15, {
           animate: true,
           duration: 1.5
         });
