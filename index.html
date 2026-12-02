@@ -451,4 +451,686 @@
       padding: 0;
     }
 
-    .poi-item.explore-
+    .poi-item.explore-item:hover {
+      background-color: #1e293b;
+      border-color: #64748b;
+      transform: none;
+    }
+
+    .explore-more-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 0.9rem 1rem;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-family);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* WHITE BADGE PINS IN MENU */
+    .poi-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .poi-info {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      overflow: hidden;
+    }
+
+    .poi-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.25;
+      font-family: var(--font-family);
+    }
+
+    .poi-sub {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      margin-top: 2px;
+      font-family: var(--font-family);
+    }
+
+    .poi-item:hover .poi-sub {
+      color: #f1f5f9;
+    }
+
+    /* MAP VIEWPORT */
+    #mapViewport {
+      width: 100vw;
+      height: 100vh;
+      background-color: #181818;
+    }
+
+    /* HIGH-CONTRAST ARCHITECTURAL MONOCHROME FILTER */
+    .leaflet-tile-pane {
+      filter: grayscale(100%) contrast(185%) brightness(115%);
+    }
+
+    /* WHITE HOTSPOT MAP PINS */
+    .hotspot-pin {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      background: #ffffff;
+      color: #000000;
+      font-family: var(--font-family);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #000000;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+    }
+
+    .hotspot-pin::after {
+      content: '';
+      position: absolute;
+      top: -6px; left: -6px; right: -6px; bottom: -6px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.5);
+      animation: pulse-wave 2s infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulse-wave {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    /* LEAFLET POPUP OVERRIDES (DARK MODE STYLING WITH PREVIEW IMAGE) */
+    .leaflet-popup-content-wrapper {
+      background: #000000;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.9);
+      overflow: hidden;
+      color: #ffffff;
+      font-family: var(--font-family);
+    }
+
+    .leaflet-popup-content {
+      margin: 0;
+      width: 245px !important;
+    }
+
+    .leaflet-popup-tip {
+      background: #000000;
+    }
+
+    .popup-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 135px;
+      background-color: #111827;
+      overflow: hidden;
+    }
+
+    .popup-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .popup-typology-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #ffffff;
+      border: 1px solid #334155;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .popup-body {
+      padding: 0.85rem;
+    }
+
+    .popup-region-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      margin-bottom: 0.25rem;
+    }
+
+    .popup-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+      line-height: 1.3;
+      font-family: var(--font-family);
+    }
+
+    .popup-location {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-bottom: 0.7rem;
+    }
+
+    .popup-link {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background-color: #ffffff;
+      color: #000000;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.55rem 0.6rem;
+      border-radius: 6px;
+      font-family: var(--font-family);
+      transition: background-color 0.2s ease;
+    }
+
+    .popup-link:hover { background-color: #e2e8f0; }
+
+    @media (max-width: 768px) {
+      .hero-intro { padding: 2rem 1.5rem; }
+      .sidebar { width: 100%; }
+      .nearest-banner {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        max-width: none;
+      }
+      .map-overlay-message {
+        font-size: 0.95rem;
+        padding: 1rem 1.5rem;
+        width: 85%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO INTRO LANDING SCREEN -->
+  <div class="hero-intro" id="heroIntro">
+    <div class="hero-content">
+      <button class="hero-btn">Explore Interactive Map →</button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- 2-SECOND MAP MESSAGE OVERLAY -->
+    <div class="map-overlay-message" id="mapOverlayMsg">
+      SOM EXPERTISE IN LONDON &amp; WORLDWIDE
+    </div>
+
+    <!-- TOP-RIGHT CONTROLS: LOCATE ME + MENU TOGGLE -->
+    <div class="top-right-controls">
+      <button class="control-btn" id="locateBtn" onclick="locateNearestProject()" title="Find Closest SOM Project">
+        <span>◎</span> Locate Closest Project
+      </button>
+      <button class="control-btn icon-only" id="menuToggleBtn" onclick="toggleSidebar()" title="Toggle Menu">
+        ☰
+      </button>
+    </div>
+
+    <!-- CLOSEST PROJECT RESULT BANNER -->
+    <div class="nearest-banner" id="nearestBanner">
+      <div class="nearest-header">
+        <span class="nearest-badge" id="nearestDistance">Closest SOM Project</span>
+        <button class="nearest-close" onclick="closeNearestBanner()">✕</button>
+      </div>
+      <div class="nearest-title" id="nearestTitle">Project Name</div>
+      <div class="nearest-meta" id="nearestMeta">City • Typology</div>
+      <button class="nearest-action" id="nearestFlyBtn">Fly to Project →</button>
+    </div>
+
+    <!-- RIGHT-ALIGNED SIDEBAR MENU -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <button class="home-btn" onclick="showIntro()">← Intro View</button>
+        <button class="close-menu-btn" onclick="toggleSidebar()">Close ✕</button>
+      </div>
+
+      <!-- REGION + TYPOLOGY CATEGORY FILTERS -->
+      <div class="filter-panel">
+        <div>
+          <span class="filter-group-label">Filter by Region</span>
+          <div class="region-filters" id="regionFilters">
+            <button class="region-chip active" data-region="All">All</button>
+            <button class="region-chip" data-region="Europe">Europe</button>
+            <button class="region-chip" data-region="North America">North America</button>
+            <button class="region-chip" data-region="Asia">Asia</button>
+            <button class="region-chip" data-region="Middle East">Middle East</button>
+            <button class="region-chip" data-region="Africa">Africa</button>
+            <button class="region-chip" data-region="Oceania">Oceania</button>
+            <button class="region-chip" data-region="South America">South America</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="filter-group-label">Filter by Typology</span>
+          <select class="typology-select" id="typologySelect">
+            <option value="All">All Typologies</option>
+            <option value="Commercial + Workplace">Commercial + Workplace</option>
+            <option value="Mixed Use">Mixed Use</option>
+            <option value="Residential + Hospitality">Residential + Hospitality</option>
+            <option value="Urban Design + Planning">Urban Design + Planning</option>
+            <option value="Civic, Cultural + Education">Civic, Cultural + Education</option>
+            <option value="Science + Healthcare">Science + Healthcare</option>
+            <option value="Transportation + Sports">Transportation + Sports</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- DYNAMIC PROJECT LIST -->
+      <ul class="poi-list" id="poiList"></ul>
+    </aside>
+
+    <!-- MAP VIEWPORT -->
+    <main id="mapViewport"></main>
+
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroIntro = document.getElementById('heroIntro');
+      const sidebar = document.getElementById('sidebar');
+      const mapOverlayMsg = document.getElementById('mapOverlayMsg');
+      const poiList = document.getElementById('poiList');
+      const regionButtons = document.querySelectorAll('.region-chip');
+      const typologySelect = document.getElementById('typologySelect');
+      const locateBtn = document.getElementById('locateBtn');
+      const nearestBanner = document.getElementById('nearestBanner');
+
+      let activeRegion = 'All';
+      let activeTypology = 'All';
+      let userMarker = null;
+
+      // 1. Initialize Map centered on London
+      const map = L.map('mapViewport', { zoomControl: true }).setView([51.521176, -0.079924], 15);
+
+      // 2. Keyless Label-Free Dark Architectural Basemap
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16,
+        attribution: 'Tiles &copy; Esri'
+      }).addTo(map);
+
+      function createHotspotIcon(label) {
+        return L.divIcon({
+          className: '',
+          html: `<div class="hotspot-pin">${label}</div>`,
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          popupAnchor: [0, -15]
+        });
+      }
+
+      // Generate a sleek dark architectural SVG fallback preview when local photo isn't present
+      function getFallbackPreview(title, typology) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#09090b"/>
+              <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="220" fill="url(#g)"/>
+          <g stroke="#334155" stroke-width="1" opacity="0.45">
+            <line x1="0" y1="55" x2="400" y2="55"/>
+            <line x1="0" y1="110" x2="400" y2="110"/>
+            <line x1="0" y1="165" x2="400" y2="165"/>
+            <line x1="100" y1="0" x2="100" y2="220"/>
+            <line x1="200" y1="0" x2="200" y2="220"/>
+            <line x1="300" y1="0" x2="300" y2="220"/>
+          </g>
+          <text x="24" y="42" fill="#94a3b8" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="2">SOM ARCHITECTURE</text>
+          <text x="24" y="105" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="700">${title.substring(0, 34)}</text>
+          <text x="24" y="130" fill="#cbd5e1" font-family="sans-serif" font-size="12">${typology}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      // 3. Expanded SOM Global Projects Dataset Across All 7 Regions + Typologies (45 Projects)
+      const projects = [
+        // EUROPE (10 Projects)
+        { id: 'som-office', region: 'Europe', typology: 'Commercial + Workplace', city: 'London, United Kingdom', title: 'SOM London Office at The Broadgate Tower', lat: 51.521176, lng: -0.079924, photo: 'A_LondonOffice.jpg', url: 'https://www.som.com/projects/som-london-office-at-the-broadgate-tower/' },
+        { id: 'broadgate-tower', region: 'Europe', typology: 'Commercial + Workplace', city: 'London, United Kingdom', title: '201 Bishopsgate and The Broadgate Tower', lat: 51.520734, lng: -0.079820, photo: 'B_BroadgateTower.jpg', url: 'https://www.som.com/projects/201-bishopsgate-and-the-broadgate-tower/' },
+        { id: 'broadgate-exchange', region: 'Europe', typology: 'Commercial + Workplace', city: 'London, United Kingdom', title: 'Broadgate - Exchange House', lat: 51.520172, lng: -0.080751, photo: 'C_Exchange.jpg', url: 'https://www.som.com/projects/broadgate-exchange-house/' },
+        { id: 'canary-wharf', region: 'Europe', typology: 'Urban Design + Planning', city: 'London, United Kingdom', title: 'Canary Wharf Masterplan', lat: 51.50590, lng: -0.01745, photo: 'D_CanaryWharf.jpg', url: 'https://www.som.com/projects/canary-wharf-master-plan/' },
+        { id: 'manhattan-loft', region: 'Europe', typology: 'Residential + Hospitality', city: 'London, United Kingdom', title: 'Manhattan Loft Gardens', lat: 51.545281, lng: -0.007322, photo: 'E_MLG.jpg', url: 'https://www.som.com/projects/manhattan-loft-gardens/' },
+        { id: 'lexicon', region: 'Europe', typology: 'Residential + Hospitality', city: 'London, United Kingdom', title: 'Lexicon', lat: 51.529806, lng: -0.096833, photo: 'F_Lexicon.jpg', url: 'https://www.som.com/projects/lexicon/' },
+        { id: 'ludgate', region: 'Europe', typology: 'Commercial + Workplace', city: 'London, United Kingdom', title: 'Ludgate - 10 Fleet Place', lat: 51.514986, lng: -0.103670, photo: 'G_Ludgate.jpg', url: 'https://www.som.com/projects/ludgate-10-fleet-place/' },
+        { id: 'thames-city', region: 'Europe', typology: 'Mixed Use', city: 'London, United Kingdom', title: 'One Thames City', lat: 51.482353, lng: -0.128169, photo: 'H_ThamesCity.jpg', url: 'https://www.som.com/projects/thames-city/' },
+        { id: 'karlatornet', region: 'Europe', typology: 'Mixed Use', city: 'Gothenburg, Sweden', title: 'Karlatornet', lat: 57.7097, lng: 11.9395, photo: '', url: 'https://www.som.com/projects/karlatornet/' },
+        { id: 'meo-arena', region: 'Europe', typology: 'Transportation + Sports', city: 'Lisbon, Portugal', title: 'MEO Arena (Pavilhão Atlântico)', lat: 38.7686, lng: -9.0940, photo: '', url: 'https://www.som.com/projects/atlantico-pavilion/' },
+
+        // NORTH AMERICA (12 Projects)
+        { id: 'one-wtc', region: 'North America', typology: 'Commercial + Workplace', city: 'New York, NY, United States', title: 'One World Trade Center', lat: 40.7127, lng: -74.0134, photo: '', url: 'https://www.som.com/projects/one-world-trade-center/' },
+        { id: 'manhattan-west', region: 'North America', typology: 'Mixed Use', city: 'New York, NY, United States', title: 'Manhattan West Development', lat: 40.7524, lng: -73.9982, photo: '', url: 'https://www.som.com/projects/manhattan-west-development/' },
+        { id: '35-hudson-yards', region: 'North America', typology: 'Residential + Hospitality', city: 'New York, NY, United States', title: '35 Hudson Yards', lat: 40.7547, lng: -74.0021, photo: '', url: 'https://www.som.com/projects/35-hudson-yards/' },
+        { id: 'ny-climate-exchange', region: 'North America', typology: 'Science + Healthcare', city: 'New York, NY, United States', title: 'The New York Climate Exchange', lat: 40.6895, lng: -74.0168, photo: '', url: 'https://www.som.com/projects/the-new-york-climate-exchange/' },
+        { id: '400-lake-shore', region: 'North America', typology: 'Residential + Hospitality', city: 'Chicago, IL, United States', title: '400 Lake Shore Drive', lat: 41.8902, lng: -87.6131, photo: '', url: 'https://www.som.com/projects/400-lake-shore-drive/' },
+        { id: 'the-78', region: 'North America', typology: 'Urban Design + Planning', city: 'Chicago, IL, United States', title: 'The 78 Master Plan', lat: 41.8632, lng: -87.6322, photo: '', url: 'https://www.som.com/projects/the-78/' },
+        { id: 'detroit-riverfront', region: 'North America', typology: 'Urban Design + Planning', city: 'Detroit, MI, United States', title: 'Detroit East Riverfront Framework Plan', lat: 42.3342, lng: -83.0185, photo: '', url: 'https://www.som.com/projects/detroit-east-riverfront-framework-plan/' },
+        { id: 'marta-five-points', region: 'North America', typology: 'Transportation + Sports', city: 'Atlanta, GA, United States', title: 'MARTA Five Points Station', lat: 33.7540, lng: -84.3915, photo: '', url: 'https://www.som.com/projects/marta-five-points-station/' },
+        { id: '305-south-congress', region: 'North America', typology: 'Mixed Use', city: 'Austin, TX, United States', title: '305 South Congress Avenue', lat: 30.2591, lng: -97.7468, photo: '', url: 'https://www.som.com/projects/305-south-congress-avenue/' },
+        { id: 'ucsb-housing', region: 'North America', typology: 'Civic, Cultural + Education', city: 'Santa Barbara, CA, United States', title: 'UC Santa Barbara - East Campus Student Housing', lat: 34.4140, lng: -119.8489, photo: '', url: 'https://www.som.com/projects/uc-santa-barbara-east-campus-student-housing/' },
+        { id: 'basin-studios', region: 'North America', typology: 'Commercial + Workplace', city: 'Toronto, ON, Canada', title: 'Basin Studios', lat: 43.6532, lng: -79.3426, photo: '', url: 'https://www.som.com/projects/basin-studios/' },
+        { id: 'bbva-mexico', region: 'North America', typology: 'Commercial + Workplace', city: 'Mexico City, Mexico', title: 'BBVA Bancomer Operations Center', lat: 19.4398, lng: -99.2056, photo: '', url: 'https://www.som.com/projects/bbva-bancomer-operations-center/' },
+
+        // ASIA (8 Projects)
+        { id: 'the-skywaters', region: 'Asia', typology: 'Mixed Use', city: 'Singapore', title: 'The Skywaters', lat: 1.2753, lng: 103.8442, photo: '', url: 'https://www.som.com/projects/the-skywaters/' },
+        { id: 'hkust-medical', region: 'Asia', typology: 'Science + Healthcare', city: 'Hong Kong', title: 'HKUST Medical Education and Research Complex', lat: 22.3364, lng: 114.2655, photo: '', url: 'https://www.som.com/projects/hkust-medical-education-and-research-complex/' },
+        { id: 'suzhou-supertall', region: 'Asia', typology: 'Mixed Use', city: 'Suzhou, Jiangsu, China', title: 'China Overseas Suzhou Supertall', lat: 31.3186, lng: 120.6744, photo: '', url: 'https://www.som.com/projects/china-overseas-suzhou-supertall/' },
+        { id: 'hangzhou-cloud-gate', region: 'Asia', typology: 'Mixed Use', city: 'Hangzhou, Zhejiang, China', title: 'Perennial Hangzhou Cloud Gate Center', lat: 30.2875, lng: 120.0031, photo: '', url: 'https://www.som.com/projects/perennial-hangzhou-cloud-gate-center/' },
+        { id: 'hangzhou-wangchao', region: 'Asia', typology: 'Commercial + Workplace', city: 'Hangzhou, Zhejiang, China', title: 'Hangzhou Wangchao Center (One Century)', lat: 30.2314, lng: 120.2442, photo: '', url: 'https://www.som.com/projects/one-century/' },
+        { id: 'guiyang-cultural', region: 'Asia', typology: 'Civic, Cultural + Education', city: 'Guiyang, Guizhou, China', title: 'Guiyang Cultural Plaza Tower', lat: 26.5721, lng: 106.7168, photo: '', url: 'https://www.som.com/projects/guiyang-cultural-plaza-tower/' },
+        { id: 'phu-quoc-apec', region: 'Asia', typology: 'Urban Design + Planning', city: 'Phu Quoc, Vietnam', title: 'Phu Quoc APEC 2027 Strategic Vision Plan', lat: 10.2899, lng: 103.9840, photo: '', url: 'https://www.som.com/projects/phu-quoc-apec-2027-strategic-vision-plan/' },
+        { id: 'masters-tower-cebu', region: 'Asia', typology: 'Residential + Hospitality', city: 'Cebu, Philippines', title: 'Masters Tower Cebu', lat: 10.3175, lng: 123.9056, photo: '', url: 'https://www.som.com/projects/masters-tower-cebu/' },
+
+        // MIDDLE EAST (5 Projects)
+        { id: 'burj-khalifa', region: 'Middle East', typology: 'Mixed Use', city: 'Dubai, United Arab Emirates', title: 'Burj Khalifa', lat: 25.1972, lng: 55.2744, photo: '', url: 'https://www.som.com/projects/burj-khalifa/' },
+        { id: 'cayan-tower', region: 'Middle East', typology: 'Residential + Hospitality', city: 'Dubai, United Arab Emirates', title: 'Cayan Tower', lat: 25.0869, lng: 55.1453, photo: '', url: 'https://www.som.com/projects/cayan-tower/' },
+        { id: 'al-hamra-tower', region: 'Middle East', typology: 'Commercial + Workplace', city: 'Kuwait City, Kuwait', title: 'Al Hamra Tower', lat: 29.3791, lng: 47.9933, photo: '', url: 'https://www.som.com/projects/al-hamra-tower/' },
+        { id: 'kuwait-university', region: 'Middle East', typology: 'Civic, Cultural + Education', city: 'Kuwait City, Kuwait', title: 'Kuwait University Administration Facilities', lat: 29.2747, lng: 47.9219, photo: '', url: 'https://www.som.com/projects/kuwait-university-administration-facilities/' },
+        { id: 'united-gulf-bank', region: 'Middle East', typology: 'Commercial + Workplace', city: 'Manama, Bahrain', title: 'United Gulf Bank', lat: 26.2389, lng: 50.5764, photo: '', url: 'https://www.som.com/projects/united-gulf-bank/' },
+
+        // AFRICA (4 Projects)
+        { id: 'national-cancer-institute', region: 'Africa', typology: 'Science + Healthcare', city: 'Giza, Egypt', title: 'New National Cancer Institute – Egypt', lat: 29.9602, lng: 31.0289, photo: '', url: 'https://www.som.com/projects/new-national-cancer-institute-egypt/' },
+        { id: 'tatu-city', region: 'Africa', typology: 'Urban Design + Planning', city: 'Nairobi, Kenya', title: 'Tatu City Central Business District', lat: -1.1444, lng: 36.8953, photo: '', url: 'https://www.som.com/projects/tatu-city-central-business-district/' },
+        { id: 'jigna-eco-community', region: 'Africa', typology: 'Urban Design + Planning', city: 'Abuja, Nigeria', title: 'Jigna Eco-community', lat: 9.1086, lng: 7.3683, photo: '', url: 'https://www.som.com/projects/jigna-eco-community/' },
+        { id: 'appolonia-city', region: 'Africa', typology: 'Urban Design + Planning', city: 'Accra, Ghana', title: 'Appolonia City Master Plan', lat: 5.7564, lng: -0.0753, photo: '', url: 'https://www.som.com/projects/appolonia-city-master-plan/' },
+
+        // OCEANIA (4 Projects)
+        { id: '100-mount-street', region: 'Oceania', typology: 'Commercial + Workplace', city: 'Sydney, NSW, Australia', title: '100 Mount Street', lat: -33.8384, lng: 151.2082, photo: '', url: 'https://www.som.com/projects/100-mount-street/' },
+        { id: 'central-place-sydney', region: 'Oceania', typology: 'Mixed Use', city: 'Sydney, NSW, Australia', title: 'Central Place Sydney', lat: -33.8842, lng: 151.2044, photo: '', url: 'https://www.som.com/projects/central-place-sydney/' },
+        { id: 'mandarin-centre', region: 'Oceania', typology: 'Mixed Use', city: 'Sydney, NSW, Australia', title: 'Mandarin Centre Redevelopment', lat: -33.7969, lng: 151.1835, photo: '', url: 'https://www.som.com/projects/mandarin-centre-redevelopment/' },
+        { id: 'bradfield-city', region: 'Oceania', typology: 'Urban Design + Planning', city: 'Bradfield, NSW, Australia', title: 'Bradfield City, First Land Release', lat: -33.8856, lng: 150.7336, photo: '', url: 'https://www.som.com/projects/bradfield-city-first-land-release/' },
+
+        // SOUTH AMERICA (2 Projects)
+        { id: 'catalinas-rio', region: 'South America', typology: 'Commercial + Workplace', city: 'Buenos Aires, Argentina', title: 'Catalinas Rio', lat: -34.5947, lng: -58.3711, photo: '', url: 'https://www.som.com/projects/catalinas-rio/' },
+        { id: 'bankboston-hq', region: 'South America', typology: 'Commercial + Workplace', city: 'São Paulo, Brazil', title: 'BankBoston Corporate Headquarters', lat: -23.6119, lng: -46.6978, photo: '', url: 'https://www.som.com/projects/bankboston-corporate-headquarters/' }
+      ];
+
+      const markers = {};
+      const markerGroup = L.featureGroup().addTo(map);
+
+      // 4. Render Map Pins & Sidebar Menu by Region + Typology
+      function renderProjects(fitView = true) {
+        markerGroup.clearLayers();
+        poiList.innerHTML = '';
+
+        const filtered = projects.filter(p => {
+          const matchRegion = activeRegion === 'All' || p.region === activeRegion;
+          const matchTypology = activeTypology === 'All' || p.typology === activeTypology;
+          return matchRegion && matchTypology;
+        });
+
+        filtered.forEach((p, idx) => {
+          const displayNum = idx + 1;
+          const fallbackSrc = getFallbackPreview(p.title, p.typology);
+          const imgSrc = p.photo ? p.photo : fallbackSrc;
+
+          // Popup Content with Preview Image + Typology Pill + Link
+          const popupContent = `
+            <div class="popup-card">
+              <div class="popup-img-wrap">
+                <img src="${imgSrc}" alt="${p.title}" class="popup-img" onerror="this.onerror=null; this.src='${fallbackSrc}';" />
+                <span class="popup-typology-pill">${p.typology}</span>
+              </div>
+              <div class="popup-body">
+                <span class="popup-region-tag">${p.region}</span>
+                <h3 class="popup-title">${p.title}</h3>
+                <p class="popup-location">${p.city}</p>
+                <a href="${p.url}" target="_blank" rel="noopener" class="popup-link">Explore Project →</a>
+              </div>
+            </div>
+          `;
+
+          const marker = L.marker([p.lat, p.lng], { icon: createHotspotIcon(displayNum) })
+            .bindPopup(popupContent)
+            .addTo(markerGroup);
+
+          markers[p.id] = marker;
+
+          // Sidebar List Item with Thumbnail
+          const li = document.createElement('li');
+          li.className = 'poi-item';
+          li.onclick = () => focusOnPoint(p.lat, p.lng, p.id);
+
+          li.innerHTML = `
+            <div class="poi-badge">${displayNum}</div>
+            <img src="${imgSrc}" alt="${p.title}" class="poi-thumb" onerror="this.onerror=null; this.src='${fallbackSrc}';" />
+            <div class="poi-info">
+              <span class="poi-name">${p.title}</span>
+              <span class="poi-sub">${p.city} • ${p.typology}</span>
+            </div>
+          `;
+          poiList.appendChild(li);
+        });
+
+        // Empty filter fallback message
+        if (filtered.length === 0) {
+          const emptyLi = document.createElement('li');
+          emptyLi.className = 'poi-item';
+          emptyLi.style.cursor = 'default';
+          emptyLi.innerHTML = `
+            <div class="poi-info">
+              <span class="poi-name">No projects match both filters</span>
+              <span class="poi-sub">Try switching Region or Typology back to "All"</span>
+            </div>
+          `;
+          poiList.appendChild(emptyLi);
+        }
+
+        // Append "EXPLORE ALL 550 PROJECTS" CTA Row at bottom of list
+        const ctaLi = document.createElement('li');
+        ctaLi.className = 'poi-item explore-item';
+        ctaLi.innerHTML = `
+          <a href="https://www.som.com/expertise/" target="_blank" rel="noopener" class="explore-more-btn">
+            EXPLORE ALL 550 PROJECTS ON SOM.COM →
+          </a>
+        `;
+        poiList.appendChild(ctaLi);
+
+        if (fitView && filtered.length > 0) {
+          if (activeRegion === 'All' && activeTypology === 'All') {
+            map.setView([25.0, 15.0], 2);
+          } else {
+            map.fitBounds(markerGroup.getBounds(), { padding: [60, 60], maxZoom: 15 });
+          }
+        }
+      }
+
+      // Region Filter Click Handlers
+      regionButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          regionButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeRegion = btn.dataset.region;
+          renderProjects(true);
+        });
+      });
+
+      // Typology Dropdown Handler
+      typologySelect.addEventListener('change', (e) => {
+        activeTypology = e.target.value;
+        renderProjects(true);
+      });
+
+      // Initial render (default to All, then zoom into London on start)
+      renderProjects(false);
+      map.setView([51.521176, -0.079924], 15);
+
+      // 5. Geolocation: Find Nearest SOM Project (Haversine Distance Formula)
+      function getDistanceKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                  Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+      }
+
+      window.locateNearestProject = function() {
+        if (!navigator.geolocation) {
+          alert('Geolocation is not supported by your browser.');
+          return;
+        }
+
+        locateBtn.classList.add('is-locating');
+        locateBtn.innerHTML = '<span>◎</span> Locating...';
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            locateBtn.classList.remove('is-locating');
+            locateBtn.innerHTML = '<span>◎</span> Locate Closest Project';
+
+            const userLat = pos.coords.latitude;
+            const userLng = pos.coords.longitude;
+
+            // Reset filters so all projects are visible on the map
+            activeRegion = 'All';
+            activeTypology = 'All';
+            regionButtons.forEach(b => b.classList.toggle('active', b.dataset.region === 'All'));
+            typologySelect.value = 'All';
+            renderProjects(false);
+
+            // Place or update user location pin
+            if (userMarker) {
+              userMarker.setLatLng([userLat, userLng]);
+            } else {
+              const userIcon = L.divIcon({
+                className: '',
+                html: '<div class="user-location-pin"></div>',
+                iconSize: [18, 18],
+                iconAnchor: [9, 9]
+              });
+              userMarker = L.marker([userLat, userLng], { icon: userIcon })
+                .bindPopup('<div class="popup-body"><h3 class="popup-title">Your Current Location</h3></div>')
+                .addTo(map);
+            }
+
+            // Calculate nearest SOM project
+            let closest = null;
+            let minDistance = Infinity;
+
+            projects.forEach(p => {
+              const dist = getDistanceKm(userLat, userLng, p.lat, p.lng);
+              if (dist < minDistance) {
+                minDistance = dist;
+                closest = p;
+              }
+            });
+
+            if (closest) {
+              const distText = minDistance < 1
+                ? `${Math.round(minDistance * 1000)} meters away`
+                : `${minDistance.toFixed(1)} km away`;
+
+              document.getElementById('nearestDistance').textContent = `Closest SOM Project • ${distText}`;
+              document.getElementById('nearestTitle').textContent = closest.title;
+              document.getElementById('nearestMeta').textContent = `${closest.city} • ${closest.typology}`;
+              document.getElementById('nearestFlyBtn').onclick = () => focusOnPoint(closest.lat, closest.lng, closest.id);
+              nearestBanner.classList.add('is-visible');
+
+              // Fit bounds to show both user and closest project
+              const bounds = L.latLngBounds([[userLat, userLng], [closest.lat, closest.lng]]);
+              map.fitBounds(bounds, { padding: [80, 80], maxZoom: 15 });
+
+              setTimeout(() => {
+                if (markers[closest.id]) {
+                  markers[closest.id].openPopup();
+                }
+              }, 800);
+            }
+          },
+          (err) => {
+            locateBtn.classList.remove('is-locating');
+            locateBtn.innerHTML = '<span>◎</span> Locate Closest Project';
+            alert('Unable to access your location. Please enable location permissions in your browser settings.');
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      };
+
+      window.closeNearestBanner = function() {
+        nearestBanner.classList.remove('is-visible');
+      };
+
+      window.toggleSidebar = function() {
+        sidebar.classList.toggle('is-open');
+      };
+
+      function triggerOverlayMessage() {
+        mapOverlayMsg.classList.add('is-active');
+        setTimeout(() => {
+          mapOverlayMsg.classList.remove('is-active');
+        }, 2000);
+      }
+
+      function enterMap() {
+        heroIntro.classList.add('is-hidden');
+        map.invalidateSize();
+        focusOnPoint(51.521176, -0.079924, 'som-office');
+        triggerOverlayMessage();
+      }
+
+      heroIntro.addEventListener('click', enterMap);
+
+      window.showIntro = function() {
+        sidebar.classList.remove('is-open');
+        heroIntro.classList.remove('is-hidden');
+      };
+
+      window.focusOnPoint = function(lat, lng, popupId) {
+        if (window.innerWidth <= 768) {
+          sidebar.classList.remove('is-open');
+        }
+
+        map.flyTo([lat, lng], 15, {
+          animate: true,
+          duration: 1.5
+        });
+
+        setTimeout(() => {
+          if (markers[popupId]) {
+            markers[popupId].openPopup();
+          }
+        }, 1500);
+      };
+    });
+  </script>
+</body>
+</html>
