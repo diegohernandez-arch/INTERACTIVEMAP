@@ -15,7 +15,7 @@
       --card-bg: #111827;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --sidebar-width: 380px;
+      --sidebar-width: 400px;
       --font-family: "Benton Sans", "BentonSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -106,17 +106,17 @@
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 2000;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.88);
       border: 1px solid #334155;
       padding: 1.25rem 2.5rem;
       border-radius: 12px;
       color: #ffffff;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
       backdrop-filter: blur(8px);
       pointer-events: none;
       opacity: 0;
@@ -129,31 +129,157 @@
       visibility: visible;
     }
 
-    /* 3-LINE HAMBURGER TOGGLE BUTTON (TOP-RIGHT) */
-    .menu-toggle-btn {
+    /* TOP-RIGHT CONTROLS: LOCATE ME + MENU TOGGLE */
+    .top-right-controls {
       position: absolute;
       top: 20px;
       right: 20px;
       z-index: 1001;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-btn {
       background-color: #000000;
       color: #ffffff;
       border: 1px solid #334155;
-      width: 44px;
       height: 44px;
       border-radius: 8px;
-      font-size: 1.25rem;
+      font-family: var(--font-family);
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 0.45rem;
+      padding: 0 0.9rem;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
       transition: all 0.2s ease;
     }
 
-    .menu-toggle-btn:hover {
+    .control-btn:hover {
       background-color: #1e293b;
-      border-color: #64748b;
-      transform: scale(1.05);
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .control-btn.icon-only {
+      width: 44px;
+      padding: 0;
+      font-size: 1.25rem;
+    }
+
+    .control-btn.is-locating {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    /* CLOSEST PROJECT TOAST BANNER (BOTTOM-LEFT) */
+    .nearest-banner {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      z-index: 1001;
+      background-color: rgba(0, 0, 0, 0.92);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      max-width: 360px;
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      animation: slideUp 0.35s ease;
+    }
+
+    .nearest-banner.is-visible {
+      display: block;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .nearest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .nearest-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #38bdf8;
+    }
+
+    .nearest-close {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 1rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .nearest-close:hover {
+      color: #ffffff;
+    }
+
+    .nearest-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .nearest-meta {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-bottom: 0.65rem;
+    }
+
+    .nearest-action {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #000000;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-family);
+    }
+
+    .nearest-action:hover {
+      background-color: #e2e8f0;
+    }
+
+    /* USER GEOLOCATION PIN */
+    .user-location-pin {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      background: #38bdf8;
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+    }
+
+    .user-location-pin::after {
+      content: '';
+      position: absolute;
+      top: -8px; left: -8px; right: -8px; bottom: -8px;
+      border-radius: 50%;
+      background-color: rgba(56, 189, 248, 0.45);
+      animation: pulse-wave 2s infinite;
+      z-index: -1;
     }
 
     /* SIDEBAR (RIGHT-ALIGNED & HIDDEN BY DEFAULT) */
@@ -167,7 +293,7 @@
       color: #ffffff;
       display: flex;
       flex-direction: column;
-      z-index: 1000;
+      z-index: 1002;
       box-shadow: -4px 0 25px rgba(0, 0, 0, 0.85);
       border-left: 1px solid #1e293b;
       transform: translateX(100%);
@@ -179,50 +305,65 @@
     }
 
     .sidebar-header {
-      padding: 1.15rem 1rem;
+      padding: 1rem;
       border-bottom: 1px solid #1e293b;
       display: flex;
-      justify-content: flex-start;
+      justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
     }
 
-    .home-btn {
+    .home-btn, .close-menu-btn {
       background: #1e293b;
       color: #94a3b8;
       border: 1px solid #334155;
       padding: 0.4rem 0.8rem;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       font-family: var(--font-family);
       transition: all 0.2s ease;
     }
 
-    .home-btn:hover {
+    .home-btn:hover, .close-menu-btn:hover {
       background: #ffffff;
       color: #000000;
       border-color: #ffffff;
     }
 
-    /* REGION FILTER BAR */
+    /* FILTER SECTIONS (REGION + TYPOLOGY) */
+    .filter-panel {
+      padding: 0.75rem;
+      border-bottom: 1px solid #1e293b;
+      background-color: #09090b;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .filter-group-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #71717a;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
     .region-filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      padding: 0.75rem 0.75rem;
-      border-bottom: 1px solid #1e293b;
-      background-color: #09090b;
+      gap: 0.35rem;
     }
 
     .region-chip {
       background: #18181b;
       color: #a1a1aa;
       border: 1px solid #27272a;
-      padding: 0.32rem 0.65rem;
+      padding: 0.28rem 0.58rem;
       border-radius: 6px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       cursor: pointer;
       font-family: var(--font-family);
@@ -237,6 +378,24 @@
     .region-chip.active {
       background: #ffffff;
       color: #000000;
+      border-color: #ffffff;
+    }
+
+    .typology-select {
+      width: 100%;
+      background-color: #18181b;
+      color: #ffffff;
+      border: 1px solid #27272a;
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+      font-family: var(--font-family);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .typology-select:focus {
       border-color: #ffffff;
     }
 
@@ -274,6 +433,7 @@
       object-fit: cover;
       flex-shrink: 0;
       border: 1px solid #334155;
+      background-color: #09090b;
       transition: transform 0.2s ease;
     }
 
@@ -291,464 +451,4 @@
       padding: 0;
     }
 
-    .poi-item.explore-item:hover {
-      background-color: #1e293b;
-      border-color: #64748b;
-      transform: none;
-    }
-
-    .explore-more-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      padding: 0.9rem 1rem;
-      color: #ffffff;
-      text-decoration: none;
-      font-family: var(--font-family);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    /* WHITE BADGE PINS IN MENU */
-    .poi-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    }
-
-    .poi-info {
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      overflow: hidden;
-    }
-
-    .poi-name {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.25;
-      font-family: var(--font-family);
-    }
-
-    .poi-sub {
-      font-size: 0.72rem;
-      color: #94a3b8;
-      margin-top: 2px;
-      font-family: var(--font-family);
-    }
-
-    .poi-item:hover .poi-sub {
-      color: #f1f5f9;
-    }
-
-    /* MAP VIEWPORT */
-    #mapViewport {
-      width: 100vw;
-      height: 100vh;
-      background-color: #181818;
-    }
-
-    /* HIGH-CONTRAST ARCHITECTURAL MONOCHROME FILTER */
-    .leaflet-tile-pane {
-      filter: grayscale(100%) contrast(185%) brightness(115%);
-    }
-
-    /* WHITE HOTSPOT MAP PINS */
-    .hotspot-pin {
-      position: relative;
-      width: 30px;
-      height: 30px;
-      background: #ffffff;
-      color: #000000;
-      font-family: var(--font-family);
-      font-size: 12px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #000000;
-      border-radius: 50%;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
-    }
-
-    .hotspot-pin::after {
-      content: '';
-      position: absolute;
-      top: -6px; left: -6px; right: -6px; bottom: -6px;
-      border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.5);
-      animation: pulse-wave 2s infinite;
-      z-index: -1;
-    }
-
-    @keyframes pulse-wave {
-      0% { transform: scale(0.8); opacity: 1; }
-      100% { transform: scale(1.7); opacity: 0; }
-    }
-
-    /* LEAFLET POPUP OVERRIDES (DARK MODE STYLING) */
-    .leaflet-popup-content-wrapper {
-      background: #000000;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 0.25rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.9);
-      overflow: hidden;
-      color: #ffffff;
-      font-family: var(--font-family);
-    }
-
-    .leaflet-popup-tip {
-      background: #000000;
-    }
-
-    .popup-img {
-      width: 100%;
-      height: 130px;
-      object-fit: cover;
-      border-radius: 6px 6px 0 0;
-      display: block;
-    }
-
-    .popup-body {
-      padding: 0.75rem 0.5rem 0.25rem 0.5rem;
-    }
-
-    .popup-region-tag {
-      display: inline-block;
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #94a3b8;
-      margin-bottom: 0.25rem;
-    }
-
-    .popup-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 0.25rem;
-      line-height: 1.3;
-      font-family: var(--font-family);
-    }
-
-    .popup-location {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      margin-bottom: 0.65rem;
-    }
-
-    .popup-link {
-      display: inline-block;
-      width: 100%;
-      text-align: center;
-      background-color: #ffffff;
-      color: #000000;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.5rem 0.6rem;
-      border-radius: 6px;
-      font-family: var(--font-family);
-      transition: background-color 0.2s ease;
-    }
-
-    .popup-link:hover { background-color: #e2e8f0; }
-
-    @media (max-width: 768px) {
-      .hero-intro { padding: 2rem 1.5rem; }
-      .sidebar { width: 100%; }
-      .map-overlay-message {
-        font-size: 1rem;
-        padding: 1rem 1.5rem;
-        width: 85%;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- HERO INTRO LANDING SCREEN -->
-  <div class="hero-intro" id="heroIntro">
-    <div class="hero-content">
-      <button class="hero-btn">Explore Interactive Map →</button>
-    </div>
-  </div>
-
-  <div class="app-container">
-    
-    <!-- 2-SECOND MAP MESSAGE OVERLAY -->
-    <div class="map-overlay-message" id="mapOverlayMsg">
-      SOM EXPERTISE IN LONDON &amp; WORLDWIDE
-    </div>
-
-    <!-- 3-LINE HAMBURGER TOGGLE BUTTON -->
-    <button class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleSidebar()" title="Toggle Menu">
-      ☰
-    </button>
-
-    <!-- RIGHT-ALIGNED SIDEBAR MENU -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <button class="home-btn" onclick="showIntro()">← Intro View</button>
-      </div>
-
-      <!-- ALL 7 GLOBAL REGION CATEGORY FILTERS -->
-      <div class="region-filters" id="regionFilters">
-        <button class="region-chip active" data-region="All">All (45)</button>
-        <button class="region-chip" data-region="Europe">Europe</button>
-        <button class="region-chip" data-region="North America">North America</button>
-        <button class="region-chip" data-region="Asia">Asia</button>
-        <button class="region-chip" data-region="Middle East">Middle East</button>
-        <button class="region-chip" data-region="Africa">Africa</button>
-        <button class="region-chip" data-region="Oceania">Oceania</button>
-        <button class="region-chip" data-region="South America">South America</button>
-      </div>
-
-      <!-- DYNAMIC PROJECT LIST -->
-      <ul class="poi-list" id="poiList"></ul>
-    </aside>
-
-    <!-- MAP VIEWPORT -->
-    <main id="mapViewport"></main>
-
-  </div>
-
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const heroIntro = document.getElementById('heroIntro');
-      const sidebar = document.getElementById('sidebar');
-      const mapOverlayMsg = document.getElementById('mapOverlayMsg');
-      const poiList = document.getElementById('poiList');
-      const regionButtons = document.querySelectorAll('.region-chip');
-
-      // 1. Initialize Map centered on London
-      const map = L.map('mapViewport', { zoomControl: true }).setView([51.521176, -0.079924], 15);
-
-      // 2. Keyless Label-Free Dark Architectural Basemap
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 16,
-        attribution: 'Tiles &copy; Esri'
-      }).addTo(map);
-
-      function createHotspotIcon(label) {
-        return L.divIcon({
-          className: '',
-          html: `<div class="hotspot-pin">${label}</div>`,
-          iconSize: [30, 30],
-          iconAnchor: [15, 15],
-          popupAnchor: [0, -15]
-        });
-      }
-
-      // 3. Expanded SOM Global Projects Dataset Across All 7 Regions (45 Projects)
-      const projects = [
-        // EUROPE (10 Projects)
-        { id: 'som-office', region: 'Europe', city: 'London, United Kingdom', title: 'SOM London Office at The Broadgate Tower', lat: 51.521176, lng: -0.079924, photo: 'A_LondonOffice.jpg', url: 'https://www.som.com/projects/som-london-office-at-the-broadgate-tower/' },
-        { id: 'broadgate-tower', region: 'Europe', city: 'London, United Kingdom', title: '201 Bishopsgate and The Broadgate Tower', lat: 51.520734, lng: -0.079820, photo: 'B_BroadgateTower.jpg', url: 'https://www.som.com/projects/201-bishopsgate-and-the-broadgate-tower/' },
-        { id: 'broadgate-exchange', region: 'Europe', city: 'London, United Kingdom', title: 'Broadgate - Exchange House', lat: 51.520172, lng: -0.080751, photo: 'C_Exchange.jpg', url: 'https://www.som.com/projects/broadgate-exchange-house/' },
-        { id: 'canary-wharf', region: 'Europe', city: 'London, United Kingdom', title: 'Canary Wharf Masterplan', lat: 51.50590, lng: -0.01745, photo: 'D_CanaryWharf.jpg', url: 'https://www.som.com/projects/canary-wharf-master-plan/' },
-        { id: 'manhattan-loft', region: 'Europe', city: 'London, United Kingdom', title: 'Manhattan Loft Gardens', lat: 51.545281, lng: -0.007322, photo: 'E_MLG.jpg', url: 'https://www.som.com/projects/manhattan-loft-gardens/' },
-        { id: 'lexicon', region: 'Europe', city: 'London, United Kingdom', title: 'Lexicon', lat: 51.529806, lng: -0.096833, photo: 'F_Lexicon.jpg', url: 'https://www.som.com/projects/lexicon/' },
-        { id: 'ludgate', region: 'Europe', city: 'London, United Kingdom', title: 'Ludgate - 10 Fleet Place', lat: 51.514986, lng: -0.103670, photo: 'G_Ludgate.jpg', url: 'https://www.som.com/projects/ludgate-10-fleet-place/' },
-        { id: 'thames-city', region: 'Europe', city: 'London, United Kingdom', title: 'One Thames City', lat: 51.482353, lng: -0.128169, photo: 'H_ThamesCity.jpg', url: 'https://www.som.com/projects/thames-city/' },
-        { id: 'karlatornet', region: 'Europe', city: 'Gothenburg, Sweden', title: 'Karlatornet', lat: 57.7097, lng: 11.9395, photo: '', url: 'https://www.som.com/projects/karlatornet/' },
-        { id: 'meo-arena', region: 'Europe', city: 'Lisbon, Portugal', title: 'MEO Arena (Pavilhão Atlântico)', lat: 38.7686, lng: -9.0940, photo: '', url: 'https://www.som.com/projects/atlantico-pavilion/' },
-
-        // NORTH AMERICA (12 Projects)
-        { id: 'one-wtc', region: 'North America', city: 'New York, NY, United States', title: 'One World Trade Center', lat: 40.7127, lng: -74.0134, photo: '', url: 'https://www.som.com/projects/one-world-trade-center/' },
-        { id: 'manhattan-west', region: 'North America', city: 'New York, NY, United States', title: 'Manhattan West Development', lat: 40.7524, lng: -73.9982, photo: '', url: 'https://www.som.com/projects/manhattan-west-development/' },
-        { id: '35-hudson-yards', region: 'North America', city: 'New York, NY, United States', title: '35 Hudson Yards', lat: 40.7547, lng: -74.0021, photo: '', url: 'https://www.som.com/projects/35-hudson-yards/' },
-        { id: 'ny-climate-exchange', region: 'North America', city: 'New York, NY, United States', title: 'The New York Climate Exchange', lat: 40.6895, lng: -74.0168, photo: '', url: 'https://www.som.com/projects/the-new-york-climate-exchange/' },
-        { id: '400-lake-shore', region: 'North America', city: 'Chicago, IL, United States', title: '400 Lake Shore Drive', lat: 41.8902, lng: -87.6131, photo: '', url: 'https://www.som.com/projects/400-lake-shore-drive/' },
-        { id: 'the-78', region: 'North America', city: 'Chicago, IL, United States', title: 'The 78 Master Plan', lat: 41.8632, lng: -87.6322, photo: '', url: 'https://www.som.com/projects/the-78/' },
-        { id: 'detroit-riverfront', region: 'North America', city: 'Detroit, MI, United States', title: 'Detroit East Riverfront Framework Plan', lat: 42.3342, lng: -83.0185, photo: '', url: 'https://www.som.com/projects/detroit-east-riverfront-framework-plan/' },
-        { id: 'marta-five-points', region: 'North America', city: 'Atlanta, GA, United States', title: 'MARTA Five Points Station', lat: 33.7540, lng: -84.3915, photo: '', url: 'https://www.som.com/projects/marta-five-points-station/' },
-        { id: '305-south-congress', region: 'North America', city: 'Austin, TX, United States', title: '305 South Congress Avenue', lat: 30.2591, lng: -97.7468, photo: '', url: 'https://www.som.com/projects/305-south-congress-avenue/' },
-        { id: 'ucsb-housing', region: 'North America', city: 'Santa Barbara, CA, United States', title: 'UC Santa Barbara - East Campus Student Housing', lat: 34.4140, lng: -119.8489, photo: '', url: 'https://www.som.com/projects/uc-santa-barbara-east-campus-student-housing/' },
-        { id: 'basin-studios', region: 'North America', city: 'Toronto, ON, Canada', title: 'Basin Studios', lat: 43.6532, lng: -79.3426, photo: '', url: 'https://www.som.com/projects/basin-studios/' },
-        { id: 'bbva-mexico', region: 'North America', city: 'Mexico City, Mexico', title: 'BBVA Bancomer Operations Center', lat: 19.4398, lng: -99.2056, photo: '', url: 'https://www.som.com/projects/bbva-bancomer-operations-center/' },
-
-        // ASIA (8 Projects)
-        { id: 'the-skywaters', region: 'Asia', city: 'Singapore', title: 'The Skywaters', lat: 1.2753, lng: 103.8442, photo: '', url: 'https://www.som.com/projects/the-skywaters/' },
-        { id: 'hkust-medical', region: 'Asia', city: 'Hong Kong', title: 'HKUST Medical Education and Research Complex', lat: 22.3364, lng: 114.2655, photo: '', url: 'https://www.som.com/projects/hkust-medical-education-and-research-complex/' },
-        { id: 'suzhou-supertall', region: 'Asia', city: 'Suzhou, Jiangsu, China', title: 'China Overseas Suzhou Supertall', lat: 31.3186, lng: 120.6744, photo: '', url: 'https://www.som.com/projects/china-overseas-suzhou-supertall/' },
-        { id: 'hangzhou-cloud-gate', region: 'Asia', city: 'Hangzhou, Zhejiang, China', title: 'Perennial Hangzhou Cloud Gate Center', lat: 30.2875, lng: 120.0031, photo: '', url: 'https://www.som.com/projects/perennial-hangzhou-cloud-gate-center/' },
-        { id: 'hangzhou-wangchao', region: 'Asia', city: 'Hangzhou, Zhejiang, China', title: 'Hangzhou Wangchao Center (One Century)', lat: 30.2314, lng: 120.2442, photo: '', url: 'https://www.som.com/projects/one-century/' },
-        { id: 'guiyang-cultural', region: 'Asia', city: 'Guiyang, Guizhou, China', title: 'Guiyang Cultural Plaza Tower', lat: 26.5721, lng: 106.7168, photo: '', url: 'https://www.som.com/projects/guiyang-cultural-plaza-tower/' },
-        { id: 'phu-quoc-apec', region: 'Asia', city: 'Phu Quoc, Vietnam', title: 'Phu Quoc APEC 2027 Strategic Vision Plan', lat: 10.2899, lng: 103.9840, photo: '', url: 'https://www.som.com/projects/phu-quoc-apec-2027-strategic-vision-plan/' },
-        { id: 'masters-tower-cebu', region: 'Asia', city: 'Cebu, Philippines', title: 'Masters Tower Cebu', lat: 10.3175, lng: 123.9056, photo: '', url: 'https://www.som.com/projects/masters-tower-cebu/' },
-
-        // MIDDLE EAST (5 Projects)
-        { id: 'burj-khalifa', region: 'Middle East', city: 'Dubai, United Arab Emirates', title: 'Burj Khalifa', lat: 25.1972, lng: 55.2744, photo: '', url: 'https://www.som.com/projects/burj-khalifa/' },
-        { id: 'cayan-tower', region: 'Middle East', city: 'Dubai, United Arab Emirates', title: 'Cayan Tower', lat: 25.0869, lng: 55.1453, photo: '', url: 'https://www.som.com/projects/cayan-tower/' },
-        { id: 'al-hamra-tower', region: 'Middle East', city: 'Kuwait City, Kuwait', title: 'Al Hamra Tower', lat: 29.3791, lng: 47.9933, photo: '', url: 'https://www.som.com/projects/al-hamra-tower/' },
-        { id: 'kuwait-university', region: 'Middle East', city: 'Kuwait City, Kuwait', title: 'Kuwait University Administration Facilities', lat: 29.2747, lng: 47.9219, photo: '', url: 'https://www.som.com/projects/kuwait-university-administration-facilities/' },
-        { id: 'united-gulf-bank', region: 'Middle East', city: 'Manama, Bahrain', title: 'United Gulf Bank', lat: 26.2389, lng: 50.5764, photo: '', url: 'https://www.som.com/projects/united-gulf-bank/' },
-
-        // AFRICA (4 Projects)
-        { id: 'national-cancer-institute', region: 'Africa', city: 'Giza, Egypt', title: 'New National Cancer Institute – Egypt', lat: 29.9602, lng: 31.0289, photo: '', url: 'https://www.som.com/projects/new-national-cancer-institute-egypt/' },
-        { id: 'tatu-city', region: 'Africa', city: 'Nairobi, Kenya', title: 'Tatu City Central Business District', lat: -1.1444, lng: 36.8953, photo: '', url: 'https://www.som.com/projects/tatu-city-central-business-district/' },
-        { id: 'jigna-eco-community', region: 'Africa', city: 'Abuja, Nigeria', title: 'Jigna Eco-community', lat: 9.1086, lng: 7.3683, photo: '', url: 'https://www.som.com/projects/jigna-eco-community/' },
-        { id: 'appolonia-city', region: 'Africa', city: 'Accra, Ghana', title: 'Appolonia City Master Plan', lat: 5.7564, lng: -0.0753, photo: '', url: 'https://www.som.com/projects/appolonia-city-master-plan/' },
-
-        // OCEANIA (4 Projects)
-        { id: '100-mount-street', region: 'Oceania', city: 'Sydney, NSW, Australia', title: '100 Mount Street', lat: -33.8384, lng: 151.2082, photo: '', url: 'https://www.som.com/projects/100-mount-street/' },
-        { id: 'central-place-sydney', region: 'Oceania', city: 'Sydney, NSW, Australia', title: 'Central Place Sydney', lat: -33.8842, lng: 151.2044, photo: '', url: 'https://www.som.com/projects/central-place-sydney/' },
-        { id: 'mandarin-centre', region: 'Oceania', city: 'Sydney, NSW, Australia', title: 'Mandarin Centre Redevelopment', lat: -33.7969, lng: 151.1835, photo: '', url: 'https://www.som.com/projects/mandarin-centre-redevelopment/' },
-        { id: 'bradfield-city', region: 'Oceania', city: 'Bradfield, NSW, Australia', title: 'Bradfield City, First Land Release', lat: -33.8856, lng: 150.7336, photo: '', url: 'https://www.som.com/projects/bradfield-city-first-land-release/' },
-
-        // SOUTH AMERICA (2 Projects)
-        { id: 'catalinas-rio', region: 'South America', city: 'Buenos Aires, Argentina', title: 'Catalinas Rio', lat: -34.5947, lng: -58.3711, photo: '', url: 'https://www.som.com/projects/catalinas-rio/' },
-        { id: 'bankboston-hq', region: 'South America', city: 'São Paulo, Brazil', title: 'BankBoston Corporate Headquarters', lat: -23.6119, lng: -46.6978, photo: '', url: 'https://www.som.com/projects/bankboston-corporate-headquarters/' }
-      ];
-
-      const markers = {};
-      const markerGroup = L.featureGroup().addTo(map);
-
-      // 4. Render Map Pins & Sidebar Menu by Region
-      function renderProjects(selectedRegion = 'All') {
-        markerGroup.clearLayers();
-        poiList.innerHTML = '';
-
-        const filtered = selectedRegion === 'All'
-          ? projects
-          : projects.filter(p => p.region === selectedRegion);
-
-        filtered.forEach((p, idx) => {
-          const displayNum = idx + 1;
-
-          const imgHtml = p.photo
-            ? `<img src="${p.photo}" alt="${p.title}" class="popup-img" onerror="this.style.display='none'" />`
-            : '';
-
-          const popupContent = `
-            <div style="width: 225px;">
-              ${imgHtml}
-              <div class="popup-body">
-                <span class="popup-region-tag">${p.region}</span>
-                <h3 class="popup-title">${p.title}</h3>
-                <p class="popup-location">${p.city}</p>
-                <a href="${p.url}" target="_blank" rel="noopener" class="popup-link">Explore Project →</a>
-              </div>
-            </div>
-          `;
-
-          const marker = L.marker([p.lat, p.lng], { icon: createHotspotIcon(displayNum) })
-            .bindPopup(popupContent)
-            .addTo(markerGroup);
-
-          markers[p.id] = marker;
-
-          const li = document.createElement('li');
-          li.className = 'poi-item';
-          li.onclick = () => focusOnPoint(p.lat, p.lng, p.id);
-
-          const thumbHtml = p.photo
-            ? `<img src="${p.photo}" alt="${p.title}" class="poi-thumb" onerror="this.style.display='none'" />`
-            : '';
-
-          li.innerHTML = `
-            <div class="poi-badge">${displayNum}</div>
-            ${thumbHtml}
-            <div class="poi-info">
-              <span class="poi-name">${p.title}</span>
-              <span class="poi-sub">${p.city}</span>
-            </div>
-          `;
-          poiList.appendChild(li);
-        });
-
-        // Append "EXPLORE ALL 550 PROJECTS" CTA Row at bottom of list
-        const ctaLi = document.createElement('li');
-        ctaLi.className = 'poi-item explore-item';
-        ctaLi.innerHTML = `
-          <a href="https://www.som.com/expertise/" target="_blank" rel="noopener" class="explore-more-btn">
-            EXPLORE ALL 550 PROJECTS ON SOM.COM →
-          </a>
-        `;
-        poiList.appendChild(ctaLi);
-
-        if (filtered.length > 0 && selectedRegion !== 'All') {
-          map.fitBounds(markerGroup.getBounds(), { padding: [60, 60], maxZoom: 15 });
-        } else if (selectedRegion === 'All') {
-          map.setView([25.0, 15.0], 2);
-        }
-      }
-
-      // Region Filter Click Handlers
-      regionButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          regionButtons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          renderProjects(btn.dataset.region);
-        });
-      });
-
-      // Initial render (default to All, then zoom into London on start)
-      renderProjects('All');
-      map.setView([51.521176, -0.079924], 15);
-
-      window.toggleSidebar = function() {
-        sidebar.classList.toggle('is-open');
-      };
-
-      function triggerOverlayMessage() {
-        mapOverlayMsg.classList.add('is-active');
-        setTimeout(() => {
-          mapOverlayMsg.classList.remove('is-active');
-        }, 2000);
-      }
-
-      function enterMap() {
-        heroIntro.classList.add('is-hidden');
-        map.invalidateSize();
-        focusOnPoint(51.521176, -0.079924, 'som-office');
-        triggerOverlayMessage();
-      }
-
-      heroIntro.addEventListener('click', enterMap);
-
-      window.showIntro = function() {
-        sidebar.classList.remove('is-open');
-        heroIntro.classList.remove('is-hidden');
-      };
-
-      window.focusOnPoint = function(lat, lng, popupId) {
-        if (window.innerWidth <= 768) {
-          sidebar.classList.remove('is-open');
-        }
-
-        map.flyTo([lat, lng], 15, {
-          animate: true,
-          duration: 1.5
-        });
-
-        setTimeout(() => {
-          if (markers[popupId]) {
-            markers[popupId].openPopup();
-          }
-        }, 1500);
-      };
-    });
-  </script>
-</body>
-</html>
+    .poi-item.explore-
