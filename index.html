@@ -494,7 +494,7 @@
     
     <!-- 2-SECOND MAP MESSAGE OVERLAY -->
     <div class="map-overlay-message" id="mapOverlayMsg">
-      SOM EXPERTISE WORLDWIDE
+      SOM EXPERTISE IN LONDON &amp; WORLDWIDE
     </div>
 
     <!-- 3-LINE HAMBURGER TOGGLE BUTTON -->
@@ -508,15 +508,16 @@
         <button class="home-btn" onclick="showIntro()">← Intro View</button>
       </div>
 
-      <!-- REGION CATEGORY FILTERS -->
+      <!-- ALL 7 GLOBAL REGION CATEGORY FILTERS -->
       <div class="region-filters" id="regionFilters">
-        <button class="region-chip active" data-region="All">All</button>
+        <button class="region-chip active" data-region="All">All (45)</button>
         <button class="region-chip" data-region="Europe">Europe</button>
         <button class="region-chip" data-region="North America">North America</button>
         <button class="region-chip" data-region="Asia">Asia</button>
         <button class="region-chip" data-region="Middle East">Middle East</button>
         <button class="region-chip" data-region="Africa">Africa</button>
         <button class="region-chip" data-region="Oceania">Oceania</button>
+        <button class="region-chip" data-region="South America">South America</button>
       </div>
 
       <!-- DYNAMIC PROJECT LIST -->
@@ -558,9 +559,9 @@
         });
       }
 
-      // 3. SOM Projects Dataset Categorized by Region (London + Global SOM Expertise)
+      // 3. Expanded SOM Global Projects Dataset Across All 7 Regions (45 Projects)
       const projects = [
-        // EUROPE (London Portfolio + Key European Works)
+        // EUROPE (10 Projects)
         { id: 'som-office', region: 'Europe', city: 'London, United Kingdom', title: 'SOM London Office at The Broadgate Tower', lat: 51.521176, lng: -0.079924, photo: 'A_LondonOffice.jpg', url: 'https://www.som.com/projects/som-london-office-at-the-broadgate-tower/' },
         { id: 'broadgate-tower', region: 'Europe', city: 'London, United Kingdom', title: '201 Bishopsgate and The Broadgate Tower', lat: 51.520734, lng: -0.079820, photo: 'B_BroadgateTower.jpg', url: 'https://www.som.com/projects/201-bishopsgate-and-the-broadgate-tower/' },
         { id: 'broadgate-exchange', region: 'Europe', city: 'London, United Kingdom', title: 'Broadgate - Exchange House', lat: 51.520172, lng: -0.080751, photo: 'C_Exchange.jpg', url: 'https://www.som.com/projects/broadgate-exchange-house/' },
@@ -569,34 +570,55 @@
         { id: 'lexicon', region: 'Europe', city: 'London, United Kingdom', title: 'Lexicon', lat: 51.529806, lng: -0.096833, photo: 'F_Lexicon.jpg', url: 'https://www.som.com/projects/lexicon/' },
         { id: 'ludgate', region: 'Europe', city: 'London, United Kingdom', title: 'Ludgate - 10 Fleet Place', lat: 51.514986, lng: -0.103670, photo: 'G_Ludgate.jpg', url: 'https://www.som.com/projects/ludgate-10-fleet-place/' },
         { id: 'thames-city', region: 'Europe', city: 'London, United Kingdom', title: 'One Thames City', lat: 51.482353, lng: -0.128169, photo: 'H_ThamesCity.jpg', url: 'https://www.som.com/projects/thames-city/' },
-        { id: 'olympic-village-milan', region: 'Europe', city: 'Milan, Italy', title: 'Porta Romana Olympic Village', lat: 45.4486, lng: 9.2057, photo: '', url: 'https://www.som.com/projects/porta-romana-olympic-village/' },
+        { id: 'karlatornet', region: 'Europe', city: 'Gothenburg, Sweden', title: 'Karlatornet', lat: 57.7097, lng: 11.9395, photo: '', url: 'https://www.som.com/projects/karlatornet/' },
+        { id: 'meo-arena', region: 'Europe', city: 'Lisbon, Portugal', title: 'MEO Arena (Pavilhão Atlântico)', lat: 38.7686, lng: -9.0940, photo: '', url: 'https://www.som.com/projects/atlantico-pavilion/' },
 
-        // NORTH AMERICA
-        { id: 'one-wtc', region: 'North America', city: 'New York, New York, United States', title: 'One World Trade Center', lat: 40.7127, lng: -74.0134, photo: '', url: 'https://www.som.com/projects/one-world-trade-center/' },
-        { id: 'ny-climate-exchange', region: 'North America', city: 'New York, New York, United States', title: 'The New York Climate Exchange', lat: 40.6895, lng: -74.0168, photo: '', url: 'https://www.som.com/projects/the-new-york-climate-exchange/' },
-        { id: '400-lake-shore', region: 'North America', city: 'Chicago, Illinois, United States', title: '400 Lake Shore Drive', lat: 41.8902, lng: -87.6131, photo: '', url: 'https://www.som.com/projects/400-lake-shore-drive/' },
-        { id: 'detroit-riverfront', region: 'North America', city: 'Detroit, Michigan, United States', title: 'Detroit East Riverfront Framework Plan', lat: 42.3342, lng: -83.0185, photo: '', url: 'https://www.som.com/projects/detroit-east-riverfront-framework-plan/' },
-        { id: 'marta-five-points', region: 'North America', city: 'Atlanta, Georgia, United States', title: 'MARTA Five Points Station', lat: 33.7540, lng: -84.3915, photo: '', url: 'https://www.som.com/projects/marta-five-points-station/' },
-        { id: 'roper-hospital', region: 'North America', city: 'Charleston, South Carolina, United States', title: 'Roper Hospital Relocation & Master Plan', lat: 32.8981, lng: -80.0252, photo: '', url: 'https://www.som.com/projects/roper-hospital-relocation-and-master-plan/' },
-        { id: 'ucsb-housing', region: 'North America', city: 'Santa Barbara, California, United States', title: 'UC Santa Barbara - East Campus Student Housing', lat: 34.4140, lng: -119.8489, photo: '', url: 'https://www.som.com/projects/uc-santa-barbara-east-campus-student-housing/' },
-        { id: 'basin-studios', region: 'North America', city: 'Toronto, Ontario, Canada', title: 'Basin Studios', lat: 43.6532, lng: -79.3426, photo: '', url: 'https://www.som.com/projects/basin-studios/' },
+        // NORTH AMERICA (12 Projects)
+        { id: 'one-wtc', region: 'North America', city: 'New York, NY, United States', title: 'One World Trade Center', lat: 40.7127, lng: -74.0134, photo: '', url: 'https://www.som.com/projects/one-world-trade-center/' },
+        { id: 'manhattan-west', region: 'North America', city: 'New York, NY, United States', title: 'Manhattan West Development', lat: 40.7524, lng: -73.9982, photo: '', url: 'https://www.som.com/projects/manhattan-west-development/' },
+        { id: '35-hudson-yards', region: 'North America', city: 'New York, NY, United States', title: '35 Hudson Yards', lat: 40.7547, lng: -74.0021, photo: '', url: 'https://www.som.com/projects/35-hudson-yards/' },
+        { id: 'ny-climate-exchange', region: 'North America', city: 'New York, NY, United States', title: 'The New York Climate Exchange', lat: 40.6895, lng: -74.0168, photo: '', url: 'https://www.som.com/projects/the-new-york-climate-exchange/' },
+        { id: '400-lake-shore', region: 'North America', city: 'Chicago, IL, United States', title: '400 Lake Shore Drive', lat: 41.8902, lng: -87.6131, photo: '', url: 'https://www.som.com/projects/400-lake-shore-drive/' },
+        { id: 'the-78', region: 'North America', city: 'Chicago, IL, United States', title: 'The 78 Master Plan', lat: 41.8632, lng: -87.6322, photo: '', url: 'https://www.som.com/projects/the-78/' },
+        { id: 'detroit-riverfront', region: 'North America', city: 'Detroit, MI, United States', title: 'Detroit East Riverfront Framework Plan', lat: 42.3342, lng: -83.0185, photo: '', url: 'https://www.som.com/projects/detroit-east-riverfront-framework-plan/' },
+        { id: 'marta-five-points', region: 'North America', city: 'Atlanta, GA, United States', title: 'MARTA Five Points Station', lat: 33.7540, lng: -84.3915, photo: '', url: 'https://www.som.com/projects/marta-five-points-station/' },
+        { id: '305-south-congress', region: 'North America', city: 'Austin, TX, United States', title: '305 South Congress Avenue', lat: 30.2591, lng: -97.7468, photo: '', url: 'https://www.som.com/projects/305-south-congress-avenue/' },
+        { id: 'ucsb-housing', region: 'North America', city: 'Santa Barbara, CA, United States', title: 'UC Santa Barbara - East Campus Student Housing', lat: 34.4140, lng: -119.8489, photo: '', url: 'https://www.som.com/projects/uc-santa-barbara-east-campus-student-housing/' },
+        { id: 'basin-studios', region: 'North America', city: 'Toronto, ON, Canada', title: 'Basin Studios', lat: 43.6532, lng: -79.3426, photo: '', url: 'https://www.som.com/projects/basin-studios/' },
+        { id: 'bbva-mexico', region: 'North America', city: 'Mexico City, Mexico', title: 'BBVA Bancomer Operations Center', lat: 19.4398, lng: -99.2056, photo: '', url: 'https://www.som.com/projects/bbva-bancomer-operations-center/' },
 
-        // ASIA
+        // ASIA (8 Projects)
         { id: 'the-skywaters', region: 'Asia', city: 'Singapore', title: 'The Skywaters', lat: 1.2753, lng: 103.8442, photo: '', url: 'https://www.som.com/projects/the-skywaters/' },
         { id: 'hkust-medical', region: 'Asia', city: 'Hong Kong', title: 'HKUST Medical Education and Research Complex', lat: 22.3364, lng: 114.2655, photo: '', url: 'https://www.som.com/projects/hkust-medical-education-and-research-complex/' },
         { id: 'suzhou-supertall', region: 'Asia', city: 'Suzhou, Jiangsu, China', title: 'China Overseas Suzhou Supertall', lat: 31.3186, lng: 120.6744, photo: '', url: 'https://www.som.com/projects/china-overseas-suzhou-supertall/' },
         { id: 'hangzhou-cloud-gate', region: 'Asia', city: 'Hangzhou, Zhejiang, China', title: 'Perennial Hangzhou Cloud Gate Center', lat: 30.2875, lng: 120.0031, photo: '', url: 'https://www.som.com/projects/perennial-hangzhou-cloud-gate-center/' },
+        { id: 'hangzhou-wangchao', region: 'Asia', city: 'Hangzhou, Zhejiang, China', title: 'Hangzhou Wangchao Center (One Century)', lat: 30.2314, lng: 120.2442, photo: '', url: 'https://www.som.com/projects/one-century/' },
+        { id: 'guiyang-cultural', region: 'Asia', city: 'Guiyang, Guizhou, China', title: 'Guiyang Cultural Plaza Tower', lat: 26.5721, lng: 106.7168, photo: '', url: 'https://www.som.com/projects/guiyang-cultural-plaza-tower/' },
         { id: 'phu-quoc-apec', region: 'Asia', city: 'Phu Quoc, Vietnam', title: 'Phu Quoc APEC 2027 Strategic Vision Plan', lat: 10.2899, lng: 103.9840, photo: '', url: 'https://www.som.com/projects/phu-quoc-apec-2027-strategic-vision-plan/' },
+        { id: 'masters-tower-cebu', region: 'Asia', city: 'Cebu, Philippines', title: 'Masters Tower Cebu', lat: 10.3175, lng: 123.9056, photo: '', url: 'https://www.som.com/projects/masters-tower-cebu/' },
 
-        // MIDDLE EAST
+        // MIDDLE EAST (5 Projects)
         { id: 'burj-khalifa', region: 'Middle East', city: 'Dubai, United Arab Emirates', title: 'Burj Khalifa', lat: 25.1972, lng: 55.2744, photo: '', url: 'https://www.som.com/projects/burj-khalifa/' },
-        { id: 'al-rajhi-bank', region: 'Middle East', city: 'Riyadh, Saudi Arabia', title: 'Al Rajhi Bank Headquarters', lat: 24.6905, lng: 46.6852, photo: '', url: 'https://www.som.com/projects/al-rajhi-bank-headquarters/' },
+        { id: 'cayan-tower', region: 'Middle East', city: 'Dubai, United Arab Emirates', title: 'Cayan Tower', lat: 25.0869, lng: 55.1453, photo: '', url: 'https://www.som.com/projects/cayan-tower/' },
+        { id: 'al-hamra-tower', region: 'Middle East', city: 'Kuwait City, Kuwait', title: 'Al Hamra Tower', lat: 29.3791, lng: 47.9933, photo: '', url: 'https://www.som.com/projects/al-hamra-tower/' },
+        { id: 'kuwait-university', region: 'Middle East', city: 'Kuwait City, Kuwait', title: 'Kuwait University Administration Facilities', lat: 29.2747, lng: 47.9219, photo: '', url: 'https://www.som.com/projects/kuwait-university-administration-facilities/' },
+        { id: 'united-gulf-bank', region: 'Middle East', city: 'Manama, Bahrain', title: 'United Gulf Bank', lat: 26.2389, lng: 50.5764, photo: '', url: 'https://www.som.com/projects/united-gulf-bank/' },
 
-        // AFRICA
+        // AFRICA (4 Projects)
         { id: 'national-cancer-institute', region: 'Africa', city: 'Giza, Egypt', title: 'New National Cancer Institute – Egypt', lat: 29.9602, lng: 31.0289, photo: '', url: 'https://www.som.com/projects/new-national-cancer-institute-egypt/' },
+        { id: 'tatu-city', region: 'Africa', city: 'Nairobi, Kenya', title: 'Tatu City Central Business District', lat: -1.1444, lng: 36.8953, photo: '', url: 'https://www.som.com/projects/tatu-city-central-business-district/' },
+        { id: 'jigna-eco-community', region: 'Africa', city: 'Abuja, Nigeria', title: 'Jigna Eco-community', lat: 9.1086, lng: 7.3683, photo: '', url: 'https://www.som.com/projects/jigna-eco-community/' },
+        { id: 'appolonia-city', region: 'Africa', city: 'Accra, Ghana', title: 'Appolonia City Master Plan', lat: 5.7564, lng: -0.0753, photo: '', url: 'https://www.som.com/projects/appolonia-city-master-plan/' },
 
-        // OCEANIA
-        { id: 'mandarin-centre', region: 'Oceania', city: 'Sydney, New South Wales, Australia', title: 'Mandarin Centre Redevelopment', lat: -33.7969, lng: 151.1835, photo: '', url: 'https://www.som.com/projects/mandarin-centre-redevelopment/' }
+        // OCEANIA (4 Projects)
+        { id: '100-mount-street', region: 'Oceania', city: 'Sydney, NSW, Australia', title: '100 Mount Street', lat: -33.8384, lng: 151.2082, photo: '', url: 'https://www.som.com/projects/100-mount-street/' },
+        { id: 'central-place-sydney', region: 'Oceania', city: 'Sydney, NSW, Australia', title: 'Central Place Sydney', lat: -33.8842, lng: 151.2044, photo: '', url: 'https://www.som.com/projects/central-place-sydney/' },
+        { id: 'mandarin-centre', region: 'Oceania', city: 'Sydney, NSW, Australia', title: 'Mandarin Centre Redevelopment', lat: -33.7969, lng: 151.1835, photo: '', url: 'https://www.som.com/projects/mandarin-centre-redevelopment/' },
+        { id: 'bradfield-city', region: 'Oceania', city: 'Bradfield, NSW, Australia', title: 'Bradfield City, First Land Release', lat: -33.8856, lng: 150.7336, photo: '', url: 'https://www.som.com/projects/bradfield-city-first-land-release/' },
+
+        // SOUTH AMERICA (2 Projects)
+        { id: 'catalinas-rio', region: 'South America', city: 'Buenos Aires, Argentina', title: 'Catalinas Rio', lat: -34.5947, lng: -58.3711, photo: '', url: 'https://www.som.com/projects/catalinas-rio/' },
+        { id: 'bankboston-hq', region: 'South America', city: 'São Paulo, Brazil', title: 'BankBoston Corporate Headquarters', lat: -23.6119, lng: -46.6978, photo: '', url: 'https://www.som.com/projects/bankboston-corporate-headquarters/' }
       ];
 
       const markers = {};
@@ -614,7 +636,6 @@
         filtered.forEach((p, idx) => {
           const displayNum = idx + 1;
 
-          // Popup Content
           const imgHtml = p.photo
             ? `<img src="${p.photo}" alt="${p.title}" class="popup-img" onerror="this.style.display='none'" />`
             : '';
@@ -637,7 +658,6 @@
 
           markers[p.id] = marker;
 
-          // Sidebar List Item
           const li = document.createElement('li');
           li.className = 'poi-item';
           li.onclick = () => focusOnPoint(p.lat, p.lng, p.id);
@@ -657,17 +677,16 @@
           poiList.appendChild(li);
         });
 
-        // Append "EXPLORE MORE OF SOM" CTA Row at bottom of list
+        // Append "EXPLORE ALL 550 PROJECTS" CTA Row at bottom of list
         const ctaLi = document.createElement('li');
         ctaLi.className = 'poi-item explore-item';
         ctaLi.innerHTML = `
           <a href="https://www.som.com/expertise/" target="_blank" rel="noopener" class="explore-more-btn">
-            EXPLORE ALL 550+ PROJECTS ON SOM.COM →
+            EXPLORE ALL 550 PROJECTS ON SOM.COM →
           </a>
         `;
         poiList.appendChild(ctaLi);
 
-        // Fit map bounds to show all filtered projects if changing region
         if (filtered.length > 0 && selectedRegion !== 'All') {
           map.fitBounds(markerGroup.getBounds(), { padding: [60, 60], maxZoom: 15 });
         } else if (selectedRegion === 'All') {
@@ -688,7 +707,6 @@
       renderProjects('All');
       map.setView([51.521176, -0.079924], 15);
 
-      // Menu Toggle Function
       window.toggleSidebar = function() {
         sidebar.classList.toggle('is-open');
       };
